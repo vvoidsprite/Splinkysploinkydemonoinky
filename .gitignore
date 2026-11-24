@@ -1,5 +1,26 @@
+# Godot 4+ specific ignores
 .godot/
-*.import
+/android/
+
+# Godot-Mono / C# (unused, kept for safety)
 .mono/
-export_presets.cfg
 *.translation
+
+# Export output and local export settings
+export_presets.cfg
+export_credentials.cfg
+/build/
+/exports/
+
+# Editor / OS clutter
+*.tmp
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local Claude Code settings (personal, may hold machine-specific paths)
+.claude/settings.local.json
+
+# NOTE: *.import and *.uid files are intentionally NOT ignored.
+# Godot 4 needs them committed to keep import settings and script ids stable.
