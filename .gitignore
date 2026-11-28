@@ -24,3 +24,8 @@ Thumbs.db
 
 # NOTE: *.import and *.uid files are intentionally NOT ignored.
 # Godot 4 needs them committed to keep import settings and script ids stable.
+
+# Paid asset pack: its licence forbids redistributing the art in any form (including modified
+# versions), so the pack and frames derived from it must stay out of this public repo.
+/assets/Humble Gift - Paper UI System v1.1/
+/assets/journal/book/

@@ -105,6 +105,14 @@ static func _valid_shape(d: Dictionary) -> bool:
 		return false
 	if d.has("playtime_sec") and not _is_num(d["playtime_sec"]):
 		return false
+	var st: Dictionary = d["state"]
+	for k in ["flags", "talked", "crow_pool_index", "items"]:
+		if st.has(k) and typeof(st[k]) != TYPE_DICTIONARY:
+			return false
+	if st.has("journal") and typeof(st["journal"]) != TYPE_ARRAY:
+		return false
+	if st.has("devotion") and not _is_num(st["devotion"]):
+		return false
 	for k in ["area_label", "saved_at", "save_point"]:
 		if d.has(k) and typeof(d[k]) != TYPE_STRING:
 			return false

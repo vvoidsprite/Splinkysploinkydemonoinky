@@ -77,6 +77,71 @@ func _run() -> void:
 	await _press("interact")
 	await _press("interact")
 	report("C7 plain conversation finishes with no chose", done[0] and got.is_empty())
+	box.close()
+
+	# C8 side logic: Maren left, anyone else right, narration none
+	var Style = load("res://scripts/ui/dialogue_style.gd")
+	report("C8 side_for", Style.side_for("Maren") == "left" and Style.side_for("maren") == "left"
+		and Style.side_for("Edrin") == "right" and Style.side_for("Crow") == "right" and Style.side_for("") == "")
+	box.show_line("Hello.", "Maren")
+	report("C9 Maren: left tab and portrait", box.side == "left" and box.name_tab.visible and box.portrait.visible
+		and box.portrait.position.x < Style.BOX_W / 2.0 and box.name_tab.position.x < Style.BOX_W / 2.0)
+	box.show_line("Hello.", "Edrin")
+	report("C10 Edrin: right tab and portrait", box.side == "right" and box.name_tab.visible and box.portrait.visible
+		and box.portrait.position.x > Style.BOX_W / 2.0 - 1 and box.name_tab.position.x > Style.BOX_W / 2.0 and box.name_label.text == "Edrin")
+	box.show_line("Wind.", "")
+	report("C11 narration: no tab, no portrait", box.side == "" and not box.name_tab.visible and not box.portrait.visible)
+	box.close()
+
+	# C12 portrait falls back to the placeholder; a per-speaker file would be picked up by name
+	var ph = load(Style.PLACEHOLDER)
+	report("C12 unknown speaker uses placeholder", ph != null and Style.portrait_for("Nobody At All") == ph)
+	report("C13 portrait path is per speaker, lowercase", Style.portrait_path("Maren") == "res://assets/portraits/maren.png")
+
+	# C14 box is narrower than the screen, centred, and every written line fits in 3 lines
+	var rect: Rect2 = box.box.get_global_rect()
+	report("C14 box ~70-75% wide and centred", absf(rect.size.x / 640.0 - 0.72) < 0.04 and absf(rect.get_center().x - 320.0) < 1.0)
+	var worst := 0
+	for id in box._conversations:
+		for ln in box._conversations[id]:
+			var tp := TextParagraph.new()
+			tp.width = box.text_label.size.x
+			tp.break_flags = TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE | TextServer.BREAK_MANDATORY
+			tp.add_string(str(ln.get("text", "")), Style.font(), Style.FONT_SIZE)
+			worst = maxi(worst, tp.get_line_count())
+	# the headless text server cannot measure text, so there the check only counts as skipped
+	var measurable: bool = Style.font().get_string_size("WWWW", HORIZONTAL_ALIGNMENT_LEFT, -1, Style.FONT_SIZE).x > 0.0
+	report("C15 every dialogue line fits in 3 lines (worst %d%s)" % [worst, "" if measurable else ", skipped: headless"], worst <= 3 or not measurable)
+	box.close()
+
+	# C16 ids are unique across every dialogue file, and every key in an act1_* file starts with a1_
+	var seen := {}
+	var dups := []
+	var bad_prefix := []
+	var long_lines := []
+	for path in [box.DATA_PATH] + box.EXTRA_FILES:
+		if not FileAccess.file_exists(path):
+			continue
+		var json := JSON.new()
+		if json.parse(FileAccess.get_file_as_string(path)) != OK or typeof(json.data) != TYPE_DICTIONARY:
+			dups.append(path + " does not parse")
+			continue
+		var convs: Dictionary = json.data.get("conversations", {})
+		var is_act1: bool = path.get_file().begins_with("act1_")
+		for id in convs:
+			if seen.has(id):
+				dups.append("%s (%s and %s)" % [id, seen[id], path.get_file()])
+			seen[id] = path.get_file()
+			if is_act1 and not str(id).begins_with("a1_"):
+				bad_prefix.append(str(id))
+			for ln in convs[id]:
+				# C17 every text is at most 110 characters (the headless guard for the 3-line rule)
+				if str(ln.get("text", "")).length() > 110:
+					long_lines.append(str(id))
+	report("C16 no duplicate ids across files; act1 files use a1_ keys only [%s %s]" % [", ".join(dups), ", ".join(bad_prefix)], dups.is_empty() and bad_prefix.is_empty())
+	report("C17 every line is at most 110 characters [%s]" % ", ".join(long_lines), long_lines.is_empty())
+	report("C18 the merged data has the Act 1 files' keys and text_of works",
+		box._conversations.has("a1_card_start") and box.text_of("a1_card_end") == "End of Act One" and box.text_of("no_such_key") == "")
 
 	print("DONE fails=%d" % fails)
 	quit(1 if fails > 0 else 0)

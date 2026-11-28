@@ -1,0 +1,20 @@
+{
+  "conversations": {
+    "a1_sys_item_lesson": [
+      {"speaker": "", "text": "(To use something Maren carries, face the place you mean to use it, open the menu, and choose it under Items.)"}
+    ],
+    "a1_sys_wrong_item": [{"speaker": "", "text": "That doesn't fit here."}],
+    "a1_sys_nothing": [{"speaker": "", "text": "There's nothing here to use that on."}],
+    "a1_sys_journal_moved_1": [{"speaker": "Maren", "text": "Did my journal just move?"}],
+    "a1_sys_journal_moved_2": [{"speaker": "Maren", "text": "The journal..."}],
+    "a1_card_start": [{"speaker": "", "text": "Act One\nThe Manor"}],
+    "a1_card_end": [{"speaker": "", "text": "End of Act One"}],
+    "a1_crow_first": [
+      {"speaker": "Crow", "text": "You found the way out. I knew you would."},
+      {"speaker": "Crow", "text": "I'll keep this moment, if you like."}
+    ],
+    "a1_crow_repeat_1": [{"speaker": "Crow", "text": "Still here. A little further along than before."}],
+    "a1_crow_repeat_2": [{"speaker": "Crow", "text": "The stairs in this house remember your feet. So do I."}],
+    "a1_crow_repeat_3": [{"speaker": "Crow", "text": "Go gently. Whatever you carry, you may set it down here."}]
+  }
+}

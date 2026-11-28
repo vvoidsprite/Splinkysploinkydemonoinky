@@ -1,4 +1,4 @@
-# Lychkin: synopsis (contains spoilers)
+# Lichkin: synopsis (contains spoilers)
 
 *All names are working titles.*
 
@@ -16,15 +16,15 @@
 
 ## The setup
 
-Beneath a cathedral lies **Caldris**, a being the **Lumen Order** calls a demon. The older faith the Order overwrote may have called him a god. He is bound by a **Seal** that is kept shut by the devotion and rituals of one bloodline, the **Lychkin**. The magic the distant city of **Vareth** enjoys, which the Order presents as divine blessings, is drawn from his imprisonment.
+Beneath a cathedral lies **Caldris**, a being the **Lumen Order** calls a demon. The older faith the Order overwrote may have called him a god. He is bound by a **Seal** that is kept shut by the devotion and rituals of one bloodline, the **Lichkin**. The magic the distant city of **Vareth** enjoys, which the Order presents as divine blessings, is drawn from his imprisonment.
 
-**Maren** is the Lychkin heir. She was raised from birth as a priestess and brought as a child to Hollowmere Manor to learn her duty. There she met Caldris, first as something frightening and then as the one presence that comforted her. That affection is the crack in the Seal.
+**Maren** is the Lichkin heir. She was raised from birth as a priestess and brought as a child to Hollowmere Manor to learn her duty. There she met Caldris, first as something frightening and then as the one presence that comforted her. That affection is the crack in the Seal.
 
 ## The story
 
 Maren returns to Hollowmere Manor as its new priestess to perform the overdue Rite that renews the Seal. Caldris, too weak to leave, reaches out through shadow animals: a dog and a crow. Maren knows they are him. She never says so, and the player has to work it out from their conversations, which grow strangely tender.
 
-She explores the manor, its grounds and the cathedral beside it, solving puzzles and riddles written in two faiths. Things warped by the leaking Seal chase her, growing stranger the deeper she descends. A young acolyte named **Edrin**, sincere and kind, helps her and keeps offering her the safe, sanctioned life. Her parent, the current Lychkin holder, waits in the cathedral. They love her, but only conditionally.
+She explores the manor, its grounds and the cathedral beside it, solving puzzles and riddles written in two faiths. Things warped by the leaking Seal chase her, growing stranger the deeper she descends. A young acolyte named **Edrin**, sincere and kind, helps her and keeps offering her the safe, sanctioned life. Her parent, the current Lichkin holder, waits in the cathedral. They love her, but only conditionally.
 
 ## Characters
 

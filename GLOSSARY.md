@@ -10,7 +10,7 @@ A dark fantasy story RPG about a priestess raised to guard a seal, and the seale
 The protagonist, a fixed female character. A priestess of the Lumen Order, raised from birth to inherit the duty of keeping the Seal closed.
 _Avoid_: the player character, the heroine
 
-**Lychkin**:
+**Lichkin**:
 The bloodline whose members are born to hold the Seal. Maren is its heir, and her parent is its current holder. (Placeholder name; a fantasy term native to the world is wanted.)
 _Avoid_: Warden-line, royal line, chosen family
 
@@ -23,7 +23,7 @@ A human enforcer of the Lumen Order who hunts those who stray from doctrine or a
 _Avoid_: Censor, guard, inquisitor
 
 **Mark**:
-The sign on a Lychkin heir's body that is part of the Seal itself, acting as both lock and key.
+The sign on a Lichkin heir's body that is part of the Seal itself, acting as both lock and key.
 _Avoid_: birthmark, curse
 
 ### Faiths
@@ -43,11 +43,11 @@ The being bound beneath the cathedral, whose body and the Seal are one. The Lume
 _Avoid_: the demon (outside Order dialogue), the monster, the beast
 
 **Seal**:
-The binding that holds Caldris, fused with Caldris's body beneath the cathedral and kept shut by the Lychkin heir's devotion together with the Rites of Renewal. Genuine affection for Caldris frays it.
+The binding that holds Caldris, fused with Caldris's body beneath the cathedral and kept shut by the Lichkin heir's devotion together with the Rites of Renewal. Genuine affection for Caldris frays it.
 _Avoid_: lock, prison, ward
 
 **Rite of Renewal**:
-A ritual the Lychkin heir must perform on a schedule to keep the Seal strong. Maren has not performed the latest one.
+A ritual the Lichkin heir must perform on a schedule to keep the Seal strong. Maren has not performed the latest one.
 _Avoid_: ceremony, prayer, maintenance
 
 **Fragment**:
@@ -75,13 +75,29 @@ The ritual that frees Caldris fully from the Seal. This is the "resurrection" Ma
 _Avoid_: resurrection (in game text), summoning, awakening
 
 **Verse**:
-The spoken formula that performs the Unbinding. It exists as three pieces, each held by a Bound creature. Speaking it becomes a choice for Maren only once all three pieces are found. The version the Bound remember has drifted over centuries and contains a line implying Maren will betray Caldris; the original wording is carved in the secret crypt areas.
+The spoken formula that performs the Unbinding. It exists as three pieces, each held by a Bound creature on a paper that Maren pastes into her Journal as a "Spell verse (n)" page. Speaking it becomes a choice for Maren only once all three pieces are found. The version the Bound remember has been tampered with over centuries and contains a line implying Maren will betray Caldris. The true, whole Verse is carved in the secret crypt areas.
 _Avoid_: spell, incantation, chant
+
+**Journal**:
+Maren's diary, shown in the menu as an open book. Its own entries are her memories and observations, written in her voice, with no objectives, hints or lists of secrets found. It is never a quest log. Other voices can write into it (see Intrusion).
+_Avoid_: quest log, codex, notes
+
+**Intrusion**:
+A page or mark in the Journal that Maren did not write. Intrusions are the only place the Journal gives hints or scares. They come from one of three sources, each in its own handwriting: Caldris at his most tender (kind, childlike pages whose titles end in a question mark), the Seal's leak, which is Caldris at his worst (blood-red, repeated words, untitled, the book slamming shut), and the Order (tidy scripture "corrections" written over Maren's entries, marked with a small cross by the title). Nothing ever states that the first two are the same being, and the Journal never labels who wrote a page. The Warped remain mindless and never write.
+_Avoid_: hint page, glitch, possession
+
+**Old Faith crypt**:
+One of four small hidden crypts, each ending in Old Faith script carved into a wall. Maren copies the script into her Journal in her own hand as an "Old Faith crypt (n)" page, with the true translation. Together the four pages hold the words of the Key line.
+_Avoid_: shrine, scrap, relic
+
+**Key line**:
+A four-word sentence in the Old Faith's true wording. Typed by the player at the secret door in the crypt, ignoring upper and lower case. The same words are the heart of the whole Verse carved behind that door. (Placeholder wording is still to be decided.)
+_Avoid_: password, passcode
 
 ### Places
 
 **Hollowmere Manor**:
-The residence of the Lumen Order's priests and the seat of the Lychkin, standing beside the cathedral on the same grounds. Maren was brought here as a child to learn her duty and first met Caldris.
+The residence of the Lumen Order's priests and the seat of the Lichkin, standing beside the cathedral on the same grounds. Maren was brought here as a child to learn her duty and first met Caldris.
 _Avoid_: the house, the mansion
 
 **Cathedral of the Pale Lamp**:

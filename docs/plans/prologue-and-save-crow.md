@@ -101,7 +101,7 @@ File ownership is exclusive inside a wave. Max 2 Sonnet builders at once. Each i
 
 **W9. Title screen.**
 - Files: new `scenes/ui/title_screen.tscn`, `scripts/ui/title_screen.gd`; `scenes/main.tscn` only to swap the W7 placeholder for this scene (W7 is done by then).
-- New Game / Continue (disabled when `SaveSystem.any_saves()` is false, opens SaveMenu in load mode) / Quit. Working title text "Lychkin". Signals `new_game`, `load_requested(slot)`.
+- New Game / Continue (disabled when `SaveSystem.any_saves()` is false, opens SaveMenu in load mode) / Quit. Working title text "Lichkin". Signals `new_game`, `load_requested(slot)`.
 - Accept: keyboard only; Continue loads into the right area.
 
 **W10. The gate and entrance hall.**
@@ -189,5 +189,5 @@ Run lines go in each file's header like the existing tests:
 5. **The candle words.** OBEY / ENDURE / GIVE are placeholders. Do you want to write the Order prayer and the old reading yourself?
 6. **Art placeholders.** Crow: the current black shape with a bob. Edrin: the existing bought sprite. Gate and hall: bought tilesets. Do you want to draw the crow (idle, appear, vanish) and the feather now, or later?
 7. **What the save choice says.** "Keep it / Not now" is the default. Want different words?
-8. **Title screen.** Plain text "Lychkin" with New Game / Continue / Quit for now. The "Good Ending?" list comes much later. OK?
+8. **Title screen.** Plain text "Lichkin" with New Game / Continue / Quit for now. The "Good Ending?" list comes much later. OK?
 9. **Saving over a file.** RPG Maker overwrites without asking. Keep that, or ask "Overwrite?"

@@ -70,6 +70,7 @@ func _run() -> void:
 	await process_frame
 
 	var SC := load("res://scripts/world/save_crow.gd")
+	var SC_REST: int = SC.REST_FRAME
 	SC.payload_provider = func(): return {"area_id": "test_room", "area_label": "Test", "cell": [1, 2], "facing": "down", "state": GS.to_dict()}
 
 	# Visibility from flags
@@ -78,6 +79,27 @@ func _run() -> void:
 	await create_timer(0.7).timeout
 	check("C1 visible and talkable after appear flag", crow.visible and crow.monitorable)
 	check("C1 in groups", crow.is_in_group("interactable") and crow.is_in_group("stateful"))
+
+	# Sprite: sits still (no bobbing), rests, runs random idle moves, reacts on interaction
+	var bird: Sprite2D = crow.get_node("Bird")
+	var base_pos: Vector2 = bird.position
+	check("A1 resting frame at start, no pending reaction", bird.frame == SC_REST and crow.anim_name == "")
+	var seen_frames := {}
+	var seen_moves := {}
+	var moved := false
+	for i in 4000:
+		crow.advance(0.05)
+		seen_frames[bird.frame] = true
+		if crow.anim_name != "":
+			seen_moves[crow.anim_name] = true
+		if bird.position != base_pos or crow.position != Vector2.ZERO:
+			moved = true
+	check("A2 no position bobbing", not moved and bird.position == base_pos)
+	check("A3 idle animation runs (several frames, several moves)", seen_frames.size() >= 5 and seen_moves.size() >= 2)
+	check("A4 idle never plays caw/flap", not seen_moves.has("caw") and not seen_moves.has("flap"))
+	for i in 400:
+		crow.advance(0.05)
+	check("A5 returns to resting frame between moves", crow.anim_name != "" or bird.frame == SC_REST)
 
 	# First visit: first conversation, then prompt
 	var played: Array = []
@@ -93,6 +115,12 @@ func _run() -> void:
 	crow.interact(player)
 	await process_frame
 	check("C3 player frozen during talk", player.frozen)
+	check("A6 interaction plays the caw", crow.anim_name == "caw"
+		and bird.frame == SC.SEQ_CAW["frames"][0])
+	for i in 60:
+		crow.advance(0.05)
+	check("A7 caw over: listening pose held while talking, ",
+		crow.anim_name == "" and bird.frame == SC.TALK_FRAME)
 	check("C3 first conversation text shown", d.text_label.text.begins_with("There you are"))
 	var guard := 0
 	while not menu.is_open and guard < 600:
@@ -105,9 +133,14 @@ func _run() -> void:
 	_press(menu, "interact")
 	await process_frame
 	check("C3 saved text shown", d.is_open and d.text_label.text.begins_with("Kept"))
+	check("A8 flap plays when saved", crow.anim_name == "flap")
 	await _finish_dialogue()
 	await process_frame
 	check("C3 player unfrozen after", not player.frozen and not crow.busy)
+	for i in 60:
+		crow.advance(0.05)
+	check("A9 back to resting after the conversation", crow.anim_name == "" and bird.frame == SC_REST)
+	check("A9 still not moved", bird.position == base_pos)
 	var data: Dictionary = SS.load_slot(3)
 	check("C3 slot 3 written with area_id", data.get("area_id", "") == "test_room")
 	check("C3 save_point is crow id", data.get("save_point", "") == "crow_test")

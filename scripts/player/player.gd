@@ -20,7 +20,11 @@ var frozen := false
 ## Set after an area transition: ignore movement input until all direction keys are released.
 var hold_until_release := false
 var can_interact := true
+## A cutscene moves Maren directly (global_position and her sprite); the tile-step logic stays out of the way.
+var puppet := false
 var sprinting := false
+## How many "!" bubbles Maren has shown (tests read it).
+var exclaim_count := 0
 
 ## The tile Maren stands on, or the tile she is walking into while a step is in progress.
 var cell := Vector2i.ZERO
@@ -44,6 +48,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if puppet:
+		return
 	if not moving and global_position != NavGrid.center_of(cell):
 		place_at(global_position)  # someone moved her directly (tests, cutscenes)
 	_update_held()
@@ -185,3 +191,34 @@ func _unhandled_input(event: InputEvent) -> void:
 	if target:
 		get_viewport().set_input_as_handled()
 		target.interact(self)
+
+
+## Tries an item from the menu on whatever Maren is facing. A thing that takes items (an ItemSpot)
+## answers by itself; anything else, or nothing at all, gets the "nothing to use it on" line.
+func use_item(item_id: String) -> void:
+	if frozen or Dialogue.is_open:
+		return
+	var target := _front_target()
+	if target != null and target.has_method("use_item"):
+		target.use_item(item_id, self)
+		return
+	Dialogue.play("a1_sys_nothing")
+
+
+## A "!" bubble over Maren's head for a moment. Awaitable.
+func show_exclaim(seconds := 0.8) -> void:
+	var bubble := Label.new()
+	bubble.name = "Exclaim"
+	bubble.text = "!"
+	bubble.z_index = 20
+	bubble.add_theme_font_override("font", preload("res://scripts/ui/dialogue_style.gd").font())
+	bubble.add_theme_font_size_override("font_size", 16)
+	bubble.add_theme_color_override("font_color", Color(1.0, 0.92, 0.7))
+	bubble.add_theme_color_override("font_outline_color", Color(0.1, 0.05, 0.08))
+	bubble.add_theme_constant_override("outline_size", 4)
+	bubble.position = Vector2(-5, -46)  # the label is ~16 px tall, so its foot is about 30 px above the feet
+	add_child(bubble)
+	exclaim_count += 1
+	await get_tree().create_timer(seconds).timeout
+	if is_instance_valid(bubble):
+		bubble.queue_free()

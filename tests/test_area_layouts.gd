@@ -151,6 +151,18 @@ func common(tag: String, area: Node2D, free: Array, solid: Array, stands: Array,
 	check(tag + "8 every cut-out region fits its sheet (%d checked)" % cuts, bad_cuts.is_empty(), "; ".join(bad_cuts))
 
 
+## True when the spawn, front door, exit, runner and Edrin all sit exactly on the hall's centre line.
+func is_centred(hall: Node2D) -> bool:
+	var cx := float(Vector2i(hall.get_meta("area_size")).x) / 2.0
+	var runner := hall.get_node("Floor/Runner") as Control
+	var xs := [hall.get_node("Spawns/start").position.x, hall.get_node("FrontExit").position.x, hall.get_node("RoomExit").position.x,
+			hall.get_node("Edrin").position.x, runner.offset_left + (runner.offset_right - runner.offset_left) / 2.0]
+	for x in xs:
+		if not is_equal_approx(x, cx):
+			return false
+	return int(cx) / 16 * 16 + 8 == int(cx)
+
+
 func run() -> void:
 	# --- Gate: column 14 is the walk from the spawn up to the door; rows 0-20 are the castle.
 	var gate: Node2D = (load(GATE) as PackedScene).instantiate()
@@ -168,18 +180,21 @@ func run() -> void:
 	gate.queue_free()
 	await frames(2)
 
-	# --- Hall: row 9 runs the whole corridor; row 7 is wall except the stair cells.
+	# --- Hall (vertical, 13 cells wide): cols 3-9 are the floor (planks edge to edge inside a thin brick wall edge) with col 6 the exact centre (x 104); row 7 is wall except the stair cells 5-7; (3,8) and (9,8) are the pillar feet.
 	var hall: Node2D = (load(HALL) as PackedScene).instantiate()
 	root.add_child(hall)
-	var hall_free := rect_cells(2, 33, 9, 9) + rect_cells(2, 5, 12, 13)
+	var hall_free := rect_cells(3, 9, 9, 27) + rect_cells(4, 8, 8, 8) + [Vector2i(6, 28)]  # (6,28) is the south opening
 	var hall_solid := []
-	for x in 36:
-		if x != 31 and x != 32:
+	for x in 13:
+		if x < 5 or x > 7:
 			hall_solid.append(Vector2i(x, 7))
-	var hall_stands := [Vector2i(4, 13), Vector2i(4, 8), Vector2i(21, 8), Vector2i(31, 8), Vector2i(32, 8)]
-	await common("H", hall, hall_free, hall_solid, hall_stands, Vector2i(576, 256), "black")
+	hall_solid += rect_cells(0, 2, 0, 29) + rect_cells(10, 12, 0, 29) + rect_cells(0, 12, 28, 29) + [Vector2i(3, 8), Vector2i(9, 8)]
+	hall_solid.erase(Vector2i(6, 28))
+	var hall_stands := [Vector2i(6, 27), Vector2i(3, 24), Vector2i(9, 18), Vector2i(4, 8), Vector2i(5, 8), Vector2i(6, 8), Vector2i(7, 8), Vector2i(8, 8)]
+	await common("H", hall, hall_free, hall_solid, hall_stands, Vector2i(208, 480), "black")
 	var hsize := Vector2i(hall.get_meta("area_size"))
-	check("H9 hall is smaller than the 640x360 view", hsize.x < VIEW.x and hsize.y < VIEW.y, str(hsize))
+	check("H8b hall is centred: odd floor width, centre column x 104 holds spawn, runner, door and exit", is_centred(hall), "")
+	check("H9 hall is narrower than the 640x360 view and taller than it (scrolls up and down)", hsize.x < VIEW.x and hsize.y > VIEW.y, str(hsize))
 	check("H10 hall has no TreeBorder", hall.get_node_or_null("TreeBorder") == null)
 	check("H11 hall has at least 2 animated torches", lights_in(hall).size() >= 2, str(lights_in(hall).size()))
 	var loose := []
@@ -194,7 +209,7 @@ func run() -> void:
 		if skip:
 			continue
 		var cy := NavGrid.cell_of(n.global_position).y
-		if cy >= 8 and cy <= 13:
+		if cy >= 8 and cy <= 27:
 			loose.append(str(n.get_path()))
 	check("H12 no free-standing bodies on the hall floor", loose.is_empty(), ", ".join(loose))
 	var pillar_bodies := []
@@ -202,19 +217,31 @@ func run() -> void:
 		if not n.find_children("*", "StaticBody2D", true, false).is_empty():
 			pillar_bodies.append(str(n.get_path()))
 	check("H13 wall pillars carry no colliders", pillar_bodies.is_empty(), ", ".join(pillar_bodies))
+	# Side walls are the plain grey wall band (same L / R pieces as Maren's room), brick only on the north wall.
+	var side_ok := true
+	var tl: TileMapLayer = hall.get_node("Tiles")
+	var tr: TileMapLayer = hall.get_node("TilesEast")
+	for y in range(4, 14):
+		side_ok = side_ok and tl.get_cell_atlas_coords(Vector2i(0, y)) == Vector2i(4, 2) and tl.get_cell_atlas_coords(Vector2i(1, y)) == Vector2i(-1, -1)
+		side_ok = side_ok and tr.get_cell_atlas_coords(Vector2i(5, y)) == Vector2i(0, 2)
+	check("H14 hall side walls are the grey band pieces (no brick below the north wall)", side_ok)
+	check("H15 hall has the dark arch over the stair", hall.get_node_or_null("WallDecor/Arch") != null and hall.get_node("WallDecor/Arch").texture != null)
 	hall.queue_free()
 	await frames(2)
 
 	# --- Maren's room: furniture blocks its cells; the floor in front of it is free.
 	var room: Node2D = (load(ROOM) as PackedScene).instantiate()
 	root.add_child(room)
-	var room_free := rect_cells(2, 21, 7, 8) + rect_cells(2, 15, 9, 13) + rect_cells(16, 21, 10, 13)
-	for c in [Vector2i(2, 9), Vector2i(18, 7), Vector2i(19, 7), Vector2i(20, 7), Vector2i(19, 8), Vector2i(20, 8)]:
+	# Furniture: wardrobe (16-17,6), bedside table (18-19,8), bed (20-21,6-8), bookshelf (2-4,8-10), washstand (2-3,11-12),
+	# floor candles (4,12), desk (19-21,10-11), stool (20,12), armchair (18,11).
+	var room_furniture := rect_cells(16, 17, 6, 6) + rect_cells(18, 19, 8, 8) + rect_cells(20, 21, 6, 8) + rect_cells(2, 4, 8, 10) \
+			+ rect_cells(2, 3, 11, 12) + rect_cells(19, 21, 10, 11) + [Vector2i(4, 12), Vector2i(20, 12), Vector2i(18, 11)]
+	var room_free := rect_cells(2, 21, 7, 13)
+	for c in room_furniture:
 		room_free.erase(c)
-	var room_solid := rect_cells(16, 17, 6, 6) + [Vector2i(18, 6), Vector2i(2, 9)] \
-			+ rect_cells(19, 20, 6, 9) \
+	var room_solid := room_furniture \
 			+ rect_cells(0, 23, 0, 5) + rect_cells(0, 1, 6, 15) + rect_cells(22, 23, 6, 15) + rect_cells(0, 23, 14, 15)
-	var room_stands := [Vector2i(18, 7), Vector2i(3, 6), Vector2i(4, 6), Vector2i(7, 6), Vector2i(9, 6),
+	var room_stands := [Vector2i(18, 7), Vector2i(18, 6), Vector2i(19, 6), Vector2i(3, 6), Vector2i(4, 6), Vector2i(7, 6), Vector2i(9, 6),
 			Vector2i(11, 6), Vector2i(14, 6), Vector2i(10, 12)]
 	await common("R", room, room_free, room_solid, room_stands, Vector2i(384, 256), "black")
 	var rsize := Vector2i(room.get_meta("area_size"))

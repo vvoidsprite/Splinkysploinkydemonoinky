@@ -2,6 +2,8 @@ extends Node2D
 ## Runs the cabinet chase: IDLE -> TELEGRAPH -> RUNNING -> CAUGHT or ESCAPED.
 ## ESCAPED means the chase ended because the player left the area (through the opened door).
 
+signal escaped
+
 enum State { IDLE, TELEGRAPH, RUNNING, CAUGHT, ESCAPED }
 
 @export var start_delay := 1.2
@@ -10,6 +12,12 @@ enum State { IDLE, TELEGRAPH, RUNNING, CAUGHT, ESCAPED }
 @export var max_speed := 140.0
 ## If true, the chase keeps going when the player changes area.
 @export var persists_across_areas := false
+## Line played in the next area after escaping through the door.
+@export var escaped_conversation_id := "door_holds"
+## Where the player restarts after being caught, when an area manager exists.
+@export var retry_spawn := "from_hall"
+## An Exit (path from the kit) that stays shut while the chase runs, so the player cannot just walk out.
+@export var locked_exit: NodePath
 
 var state := State.IDLE
 var _player: Node2D
@@ -71,6 +79,9 @@ func _on_cabinet_opened() -> void:
 	_door_tween.tween_property(_door_open, "modulate", Color(1, 0.9, 0.7), 0.5)
 	_door_tween.tween_property(_door_open, "modulate", Color.WHITE, 0.5)
 	_exit.enabled = true
+	var shut := get_node_or_null(locked_exit) if not locked_exit.is_empty() else null
+	if shut != null:
+		shut.enabled = false
 	_locked_note.monitorable = false
 	_locked_note.visible = false
 
@@ -99,7 +110,7 @@ func _on_caught() -> void:
 	var dialogue := get_node_or_null("/root/Dialogue")
 	if dialogue != null:
 		dialogue.close()
-	_screen.show_message("Maren was caught.", "Press E to try again")
+	_screen.show_message(_text_or("a1_chase_caught", "Maren was caught."), _text_or("a1_chase_retry", "Press E to try again"))
 
 
 func _on_area_leaving(_from_id: String, _to_id: String) -> void:
@@ -117,6 +128,7 @@ func _on_area_leaving(_from_id: String, _to_id: String) -> void:
 	_chaser.stop()
 	_chaser.visible = false
 	_player.can_interact = true
+	escaped.emit()
 	var mgr := get_tree().get_first_node_in_group("area_manager")
 	if mgr != null:
 		mgr.area_entered.connect(_on_area_entered_after_escape, CONNECT_ONE_SHOT)
@@ -126,7 +138,7 @@ func _on_area_entered_after_escape(_area_id: String) -> void:
 	# The kit is detached from the tree here, so resolve the autoload via the main loop.
 	var dialogue := (Engine.get_main_loop() as SceneTree).root.get_node_or_null("Dialogue")
 	if dialogue != null:
-		dialogue.play("door_holds")
+		dialogue.play(escaped_conversation_id)
 
 
 func _kill_tween(t: Tween) -> void:
@@ -138,3 +150,13 @@ func _freeze_player() -> void:
 	_player.frozen = true
 	if _player is CharacterBody2D:
 		_player.velocity = Vector2.ZERO
+
+
+## A line of text from the dialogue data (used for the caught screen), or the fallback if it is absent.
+func _text_or(conversation_id: String, fallback: String) -> String:
+	var dialogue := get_node_or_null("/root/Dialogue")
+	if dialogue != null and dialogue.has_method("text_of"):
+		var t: String = dialogue.text_of(conversation_id)
+		if t != "":
+			return t
+	return fallback

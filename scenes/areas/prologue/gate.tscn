@@ -1,5 +1,6 @@
 [gd_scene load_steps=34 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/castle_wing_low.png" id="wing_low"]
 [ext_resource type="Script" path="res://scripts/areas/prologue/gate.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/tile_painter.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/world/exit.gd" id="3"]
@@ -14,6 +15,14 @@
 [ext_resource type="Texture2D" path="res://assets/RPG_Buildings_CASTLE_v1.0/Anim/light1a.png" id="12"]
 [ext_resource type="Texture2D" path="res://assets/RPG_Buildings_CASTLE_v1.0/castle_decoratives.png" id="13"]
 [ext_resource type="Script" path="res://scripts/world/tree_border.gd" id="14"]
+[ext_resource type="Texture2D" path="res://assets/Free pack Cats/cat 1.png" id="cat_tex"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="cat_inter"]
+
+[sub_resource type="RectangleShape2D" id="cat_body"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="cat_talk"]
+size = Vector2(24, 18)
 
 [sub_resource type="RectangleShape2D" id="castle"]
 size = Vector2(464, 336)
@@ -67,6 +76,14 @@ metadata/border = "trees"
 [node name="Dusk" type="CanvasModulate" parent="."]
 color = Color(0.72, 0.62, 0.8, 1)
 
+[node name="GrassUnder" type="TileMapLayer" parent="."]
+position = Vector2(-128, -160)
+z_index = -2
+script = ExtResource("2")
+atlas = ExtResource("6")
+legend = {"g": Rect2i(28, 0, 4, 4)}
+rows = PackedStringArray("gggggggggggggggggggggggg", "gggggggggggggggggggggggg", "gggggggggggggggggggggggg", "gggggggggggggggggggggggg", "gggggggggggggggggggggggg", "gggggggggggggggggggggggg", "gggggggggggggggggggggggg", "gggggggggggggggggggggggg", "gggggggggggggggggggggggg", "gggggggggggggggggggggggg", "gggggggggggggggggggggggg", "gggggggggggggggggggggggg", "gggggggggggggggggggggggg", "gggggggggggggggggggggggg", "gggggggggggggggggggggggg", "gggggggggggggggggggggggg", "gggggggggggggggggggggggg", "gggggggggggggggggggggggg", "gggggggggggggggggggggggg", "gggggggggggggggggggggggg", "gggggggggggggggggggggggg", "gggggggggggggggggggggggg", "gggggggggggggggggggggggg", "gggggggggggggggggggggggg", "gggggggggggggggggggggggg", "gggggggggggggggggggggggg")
+
 [node name="Grass" type="TileMapLayer" parent="."]
 position = Vector2(-8, 0)
 z_index = -2
@@ -84,28 +101,55 @@ legend = {"c": Rect2i(37, 0, 2, 3)}
 rows = PackedStringArray("               ", "               ", "               ", "               ", "               ", "               ", "               ", "               ", "               ", "               ", "               ", "  ccccccccccc  ", "  ccccccccccc  ", "      ccc      ", "      ccc      ", "      ccc      ", "      ccc      ", "      ccc      ", "      ccc      ", "               ")
 
 [node name="TreeBorder" type="Node2D" parent="."]
-z_index = -2
+z_index = 0
+y_sort_enabled = true
 script = ExtResource("14")
 inset = 0
 
 [node name="Facade" type="Node2D" parent="."]
-z_index = -1
+position = Vector2(0, 352)
 
-[node name="Cathedral" type="Polygon2D" parent="Facade"]
-color = Color(0.1, 0.09, 0.15, 1)
-polygon = PackedVector2Array(330, 150, 330, 22, 342, 22, 350, 4, 358, 22, 376, 22, 380, 12, 390, 0, 400, 12, 404, 22, 424, 22, 432, 4, 440, 22, 452, 22, 452, 150)
+[node name="Shadows" type="Node2D" parent="Facade"]
+
+[node name="ShadowBackWingE" type="Polygon2D" parent="Facade/Shadows"]
+color = Color(0, 0, 0, 0.25)
+polygon = PackedVector2Array(460, -298, 481, -284, 481, -150, 504, -130, 460, -130)
+
+[node name="ShadowWingEUp" type="Polygon2D" parent="Facade/Shadows"]
+color = Color(0, 0, 0, 0.25)
+polygon = PackedVector2Array(420, -218, 441, -204, 441, -70, 464, -50, 420, -50)
+
+[node name="ShadowWingELow" type="Polygon2D" parent="Facade/Shadows"]
+color = Color(0, 0, 0, 0.25)
+polygon = PackedVector2Array(404, -92, 425, -78, 425, 0, 448, 20, 404, 20)
+
+[node name="ShadowRoundTowerW" type="Polygon2D" parent="Facade/Shadows"]
+color = Color(0, 0, 0, 0.25)
+polygon = PackedVector2Array(56, -178, 77, -164, 77, 0, 100, 20, 56, 20)
+
+[node name="ShadowRoundTowerE" type="Polygon2D" parent="Facade/Shadows"]
+color = Color(0, 0, 0, 0.25)
+polygon = PackedVector2Array(460, -178, 481, -164, 481, 0, 504, 20, 460, 20)
+
+[node name="ShadowSlimTowerW" type="Polygon2D" parent="Facade/Shadows"]
+color = Color(0, 0, 0, 0.25)
+polygon = PackedVector2Array(204, -164, 225, -150, 225, 0, 248, 20, 204, 20)
+
+[node name="ShadowSlimTowerE" type="Polygon2D" parent="Facade/Shadows"]
+color = Color(0, 0, 0, 0.25)
+polygon = PackedVector2Array(292, -164, 313, -150, 313, 0, 336, 20, 292, 20)
 
 [node name="CastleBack" type="ColorRect" parent="Facade"]
 offset_left = 40.0
-offset_top = 110.0
+offset_top = -242
 offset_right = 424.0
-offset_bottom = 352.0
+offset_bottom = 0
 mouse_filter = 2
 color = Color(0.16, 0.15, 0.18, 1)
 
 [node name="PineBehindA" type="Sprite2D" parent="Facade"]
 modulate = Color(0.7, 0.75, 0.8, 1)
-position = Vector2(34, 60)
+position = Vector2(34, -292)
 texture = ExtResource("7")
 centered = false
 offset = Vector2(-32, -168)
@@ -114,7 +158,7 @@ region_rect = Rect2(587, 20, 65, 168)
 
 [node name="PineBehindB" type="Sprite2D" parent="Facade"]
 modulate = Color(0.7, 0.75, 0.8, 1)
-position = Vector2(104, 56)
+position = Vector2(104, -296)
 texture = ExtResource("7")
 centered = false
 flip_h = true
@@ -124,7 +168,7 @@ region_rect = Rect2(682, 32, 79, 156)
 
 [node name="BackWingW" type="Sprite2D" parent="Facade"]
 modulate = Color(0.78, 0.78, 0.86, 1)
-position = Vector2(0, 30)
+position = Vector2(0, -322)
 texture = ExtResource("5")
 centered = false
 region_enabled = true
@@ -132,7 +176,7 @@ region_rect = Rect2(0, 291, 176, 172)
 
 [node name="BackWingE" type="Sprite2D" parent="Facade"]
 modulate = Color(0.78, 0.78, 0.86, 1)
-position = Vector2(288, 30)
+position = Vector2(288, -322)
 texture = ExtResource("5")
 centered = false
 flip_h = true
@@ -140,21 +184,21 @@ region_enabled = true
 region_rect = Rect2(0, 291, 176, 172)
 
 [node name="Keep" type="Sprite2D" parent="Facade"]
-position = Vector2(143, 0)
+position = Vector2(143, -352)
 texture = ExtResource("5")
 centered = false
 region_enabled = true
 region_rect = Rect2(823, 196, 178, 328)
 
 [node name="WingWUp" type="Sprite2D" parent="Facade"]
-position = Vector2(40, 110)
+position = Vector2(40, -242)
 texture = ExtResource("5")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 291, 176, 172)
 
 [node name="WingEUp" type="Sprite2D" parent="Facade"]
-position = Vector2(248, 110)
+position = Vector2(248, -242)
 texture = ExtResource("5")
 centered = false
 flip_h = true
@@ -162,29 +206,29 @@ region_enabled = true
 region_rect = Rect2(0, 291, 176, 172)
 
 [node name="WingWLow" type="Sprite2D" parent="Facade"]
-position = Vector2(56, 242)
-texture = ExtResource("5")
+position = Vector2(56, -110)
+texture = ExtResource("wing_low")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 480, 144, 110)
+region_rect = Rect2(0, 0, 144, 110)
 
 [node name="WingELow" type="Sprite2D" parent="Facade"]
-position = Vector2(264, 242)
-texture = ExtResource("5")
+position = Vector2(264, -110)
+texture = ExtResource("wing_low")
 centered = false
 flip_h = true
 region_enabled = true
-region_rect = Rect2(0, 480, 144, 110)
+region_rect = Rect2(0, 0, 144, 110)
 
 [node name="RoundTowerW" type="Sprite2D" parent="Facade"]
-position = Vector2(0, 150)
+position = Vector2(0, -202)
 texture = ExtResource("5")
 centered = false
 region_enabled = true
 region_rect = Rect2(2, 832, 60, 202)
 
 [node name="RoundTowerE" type="Sprite2D" parent="Facade"]
-position = Vector2(404, 150)
+position = Vector2(404, -202)
 texture = ExtResource("5")
 centered = false
 flip_h = true
@@ -192,14 +236,14 @@ region_enabled = true
 region_rect = Rect2(2, 832, 60, 202)
 
 [node name="SlimTowerW" type="Sprite2D" parent="Facade"]
-position = Vector2(168, 164)
+position = Vector2(168, -188)
 texture = ExtResource("5")
 centered = false
 region_enabled = true
 region_rect = Rect2(12, 624, 40, 188)
 
 [node name="SlimTowerE" type="Sprite2D" parent="Facade"]
-position = Vector2(256, 164)
+position = Vector2(256, -188)
 texture = ExtResource("5")
 centered = false
 flip_h = true
@@ -207,82 +251,28 @@ region_enabled = true
 region_rect = Rect2(12, 624, 40, 188)
 
 [node name="Portal" type="Sprite2D" parent="Facade"]
-position = Vector2(209, 255)
+position = Vector2(209, -97)
 texture = ExtResource("5")
 centered = false
 region_enabled = true
 region_rect = Rect2(1449, 427, 46, 105)
 
 [node name="BannerW" type="Sprite2D" parent="Facade"]
-position = Vector2(179, 200)
+position = Vector2(179, -152)
 texture = ExtResource("13")
 centered = false
 region_enabled = true
 region_rect = Rect2(7, 269, 18, 36)
 
 [node name="BannerE" type="Sprite2D" parent="Facade"]
-position = Vector2(267, 200)
+position = Vector2(267, -152)
 texture = ExtResource("13")
 centered = false
 region_enabled = true
 region_rect = Rect2(7, 269, 18, 36)
 
-[node name="ParapetShadowW" type="ColorRect" parent="Facade"]
-offset_left = 40.0
-offset_top = 146.0
-offset_right = 168.0
-offset_bottom = 150.0
-mouse_filter = 2
-color = Color(0, 0, 0, 0.22)
-
-[node name="ParapetShadowE" type="ColorRect" parent="Facade"]
-offset_left = 296.0
-offset_top = 146.0
-offset_right = 424.0
-offset_bottom = 150.0
-mouse_filter = 2
-color = Color(0, 0, 0, 0.22)
-
-[node name="FootShadow" type="ColorRect" parent="Facade"]
-offset_top = 352.0
-offset_right = 464.0
-offset_bottom = 364.0
-mouse_filter = 2
-color = Color(0, 0, 0, 0.22)
-
-[node name="BaseShadowRoundW" type="ColorRect" parent="Facade"]
-offset_top = 352.0
-offset_right = 60.0
-offset_bottom = 358.0
-mouse_filter = 2
-color = Color(0, 0, 0, 0.3)
-
-[node name="BaseShadowRoundE" type="ColorRect" parent="Facade"]
-offset_left = 404.0
-offset_top = 352.0
-offset_right = 464.0
-offset_bottom = 358.0
-mouse_filter = 2
-color = Color(0, 0, 0, 0.3)
-
-[node name="BaseShadowSlimW" type="ColorRect" parent="Facade"]
-offset_left = 168.0
-offset_top = 352.0
-offset_right = 208.0
-offset_bottom = 358.0
-mouse_filter = 2
-color = Color(0, 0, 0, 0.3)
-
-[node name="BaseShadowSlimE" type="ColorRect" parent="Facade"]
-offset_left = 256.0
-offset_top = 352.0
-offset_right = 296.0
-offset_bottom = 358.0
-mouse_filter = 2
-color = Color(0, 0, 0, 0.3)
-
 [node name="TorchDoorW" type="Sprite2D" parent="Facade"]
-position = Vector2(200, 300)
+position = Vector2(200, -52)
 texture = ExtResource("11")
 hframes = 4
 vframes = 2
@@ -290,7 +280,7 @@ script = ExtResource("10")
 
 [node name="GlowTorchDoorW" type="Sprite2D" parent="Facade"]
 material = SubResource("add")
-position = Vector2(200, 300)
+position = Vector2(200, -52)
 modulate = Color(1, 0.75, 0.4, 0.55)
 texture = ExtResource("12")
 hframes = 4
@@ -298,7 +288,7 @@ vframes = 2
 script = ExtResource("10")
 
 [node name="TorchDoorE" type="Sprite2D" parent="Facade"]
-position = Vector2(264, 300)
+position = Vector2(264, -52)
 texture = ExtResource("11")
 hframes = 4
 vframes = 2
@@ -306,7 +296,7 @@ script = ExtResource("10")
 
 [node name="GlowTorchDoorE" type="Sprite2D" parent="Facade"]
 material = SubResource("add")
-position = Vector2(264, 300)
+position = Vector2(264, -52)
 modulate = Color(1, 0.75, 0.4, 0.55)
 texture = ExtResource("12")
 hframes = 4
@@ -694,3 +684,31 @@ shape = SubResource("e32_8")
 [node name="start" type="Marker2D" parent="Spawns"]
 position = Vector2(232, 600)
 metadata/facing = "up"
+
+[node name="Cat" type="Node2D" parent="."]
+position = Vector2(148, 500)
+
+[node name="Art" type="Sprite2D" parent="Cat"]
+texture = ExtResource("cat_tex")
+centered = false
+offset = Vector2(-16, -25)
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Block" type="StaticBody2D" parent="Cat"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Cat/Block"]
+position = Vector2(0, -4)
+shape = SubResource("cat_body")
+
+[node name="Talk" type="Area2D" parent="Cat"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("cat_inter")
+conversation_id = "a1_gate_cat"
+
+[node name="Shape" type="CollisionShape2D" parent="Cat/Talk"]
+position = Vector2(0, -6)
+shape = SubResource("cat_talk")

@@ -1,0 +1,200 @@
+{
+  "conversations": {
+    "a1_passage_arrive": [
+      {"speaker": "", "text": "The mirror swings shut behind her with a small, final click. There is only one way to go: forward."},
+      {"speaker": "Maren", "text": "Servants' stairs. Nobody comes here. Nobody was meant to."}
+    ],
+    "a1_passage_key": [
+      {"speaker": "", "text": "A small iron key hangs on a nail, polished by many hands. She takes it."}
+    ],
+    "a1_passage_door": [
+      {"speaker": "", "text": "A plain door with a plain keyhole. It is locked."}
+    ],
+    "a1_passage_door_open": [
+      {"speaker": "", "text": "The key turns, and the lock gives up without a sound. Someone oiled it recently."}
+    ],
+    "a1_passage_shelf": [
+      {"speaker": "", "text": "Candle-ends, a tin of blacking, a folded cloth. The things a house forgets it needs."}
+    ],
+    "a1_passage_wall": [
+      {"speaker": "", "text": "Cold stone. No seam, no mirror. The way she came has swung shut and stays shut."}
+    ],
+    "a1_gallery_stair_door": [
+      {"speaker": "", "text": "The great stair, behind a tall door. It will not open, however politely she asks."}
+    ],
+    "a1_gallery_window": [
+      {"speaker": "", "text": "Heavy curtains, drawn. Behind them, only the night and her own pale face."}
+    ],
+    "a1_gallery_clock": [
+      {"speaker": "", "text": "The tall clock has stopped. Its hands hang loose, as if someone is meant to set them."},
+      {"speaker": "", "text": "Turn a hand?", "choices": [{"text": "Turn the hour hand", "value": "hour"}, {"text": "Turn the minute hand", "value": "minute"}, {"text": "Leave it", "value": "leave"}]}
+    ],
+    "a1_clock_hour": [
+      {"speaker": "", "text": "Turn it to which hour?", "choices": [{"text": "Three", "value": "3"}, {"text": "Six", "value": "6"}, {"text": "Nine", "value": "9"}, {"text": "Twelve", "value": "12"}]}
+    ],
+    "a1_clock_minute": [
+      {"speaker": "", "text": "Turn it to which mark?", "choices": [{"text": "On the hour", "value": "0"}, {"text": "A quarter past", "value": "15"}, {"text": "Half past", "value": "30"}, {"text": "A quarter to", "value": "45"}]}
+    ],
+    "a1_clock_h_3": [{"speaker": "", "text": "The short hand creaks round and stops at three."}],
+    "a1_clock_h_6": [{"speaker": "", "text": "The short hand creaks round and stops at six."}],
+    "a1_clock_h_9": [{"speaker": "", "text": "The short hand creaks round and stops at nine."}],
+    "a1_clock_h_12": [{"speaker": "", "text": "The short hand creaks round and stops at twelve."}],
+    "a1_clock_m_0": [{"speaker": "", "text": "The long hand swings up and stops, straight on the hour."}],
+    "a1_clock_m_15": [{"speaker": "", "text": "The long hand swings round and stops a quarter past."}],
+    "a1_clock_m_30": [{"speaker": "", "text": "The long hand swings round and stops at half past."}],
+    "a1_clock_m_45": [{"speaker": "", "text": "The long hand swings round and stops a quarter to."}],
+    "a1_clock_wrong": [{"speaker": "", "text": "Nothing happens. The clock does not seem to care for that hour."}],
+    "a1_clock_solved": [
+      {"speaker": "", "text": "Somewhere inside the clock, a catch lets go. The glass door swings open on its own."},
+      {"speaker": "", "text": "Where the pendulum should hang, a key dangles on a faded ribbon. A name is scratched into the case: Ysolde."},
+      {"speaker": "", "text": "Nobody wrote her in the Register."}
+    ],
+    "a1_gallery_clock_after": [
+      {"speaker": "", "text": "The clock ticks again, softly. Its glass door hangs open on an empty case."}
+    ],
+    "a1_gallery_plaque": [
+      {"speaker": "", "text": "THE HEIRS OF LICHKIN, WHO KEPT THE LIGHT IN THIS HOUSE."},
+      {"speaker": "", "text": "The names under the frames have been polished away. Someone was very thorough."}
+    ],
+    "a1_gallery_register": [
+      {"speaker": "", "text": "The Order's Register of Heirs. Four names, in four different hands:"},
+      {"speaker": "", "text": "Odile. Aldric. Corvin. Briar."},
+      {"speaker": "", "text": "There are five portraits."}
+    ],
+    "a1_gallery_portrait_1": [
+      {"speaker": "", "text": "A girl with black hair and grey eyes, holding a lit candle in both hands."}
+    ],
+    "a1_gallery_portrait_2": [
+      {"speaker": "", "text": "A boy with white hair and gold eyes. He holds a closed book against his chest."}
+    ],
+    "a1_gallery_portrait_3": [
+      {"speaker": "", "text": "A girl with red hair and grey eyes. A small bird sits on her wrist."},
+      {"speaker": "", "text": "Someone has scratched a letter into the foot of the frame: Y."}
+    ],
+    "a1_gallery_portrait_4": [
+      {"speaker": "", "text": "A boy with black hair and green eyes. A small bird sits on his shoulder."}
+    ],
+    "a1_gallery_portrait_5": [
+      {"speaker": "", "text": "A girl with red hair and gold eyes, holding a candle burned down to a stub."}
+    ],
+    "a1_gallery_library_door": [
+      {"speaker": "", "text": "A tall door with a ribbon-shaped keyhole. It is locked."}
+    ],
+    "a1_gallery_library_open": [
+      {"speaker": "", "text": "The ribboned key turns, and the old lock gives way with a sigh."}
+    ],
+    "a1_gallery_feather": [
+      {"speaker": "", "text": "A black feather on the runner, laid down as neatly as a bookmark."}
+    ],
+    "a1_study_letter": [
+      {"speaker": "", "text": "An unsent letter on the desk, in a steward's careful hand:"},
+      {"speaker": "", "text": "\"The Prior has fixed the Rite of the unnamed child for a quarter past the hour, so that the bell"},
+      {"speaker": "", "text": "will cover what the house might hear. I have written down the hour, and burned the page.\""}
+    ],
+    "a1_study_ledger": [
+      {"speaker": "", "text": "Ledgers of grain, candles and tithes. Every column adds up. That is the unsettling part."}
+    ],
+    "a1_study_fireplace": [
+      {"speaker": "", "text": "The ashes are warm. The fire has been kept alive for someone who has not come."}
+    ],
+    "a1_study_deer": [
+      {"speaker": "", "text": "A stag's head, glass-eyed. Its antlers are hung with the steward's spare keys, none of them hers."}
+    ],
+    "a1_study_chess": [
+      {"speaker": "", "text": "A game left mid-play. White has a very good position and nobody to enjoy it."}
+    ],
+    "a1_school_primer": [
+      {"speaker": "", "text": "A tutor's letter, folded into a primer:"},
+      {"speaker": "", "text": "\"The Prior came for the little one himself, as the schoolroom bell struck nine. She left her slate."},
+      {"speaker": "", "text": "The bell has struck the hour wrongly ever since. I will not say what she was taken to.\""}
+    ],
+    "a1_school_desk_carving": [
+      {"speaker": "", "text": "Scratched small into the desk: Y. and a little bird with its wings out."}
+    ],
+    "a1_school_window": [
+      {"speaker": "", "text": "A narrow window, high up. Lessons were meant to be about the lesson."}
+    ],
+    "a1_school_hearth": [
+      {"speaker": "", "text": "A cold hearth with a child's boot print in the soot. It is very small."}
+    ],
+    "a1_school_shelf": [
+      {"speaker": "", "text": "Slates, chalk and hymn sheets. On every slate, the same word written over and over: LIGHT."}
+    ],
+    "a1_lib_table": [
+      {"speaker": "", "text": "A long table with a single chair pulled out. The dust has a shape where a book lay open."}
+    ],
+    "a1_lib_narrow_1": [
+      {"speaker": "", "text": "Sermons, bound alike. She reads three spines and feels three days older."}
+    ],
+    "a1_lib_narrow_2": [
+      {"speaker": "", "text": "Genealogies of the Order, in tiny script. The family tree has been pruned with a knife."}
+    ],
+    "a1_lib_shelf_w": [
+      {"speaker": "", "text": "Order commentaries in brown leather. Among them, one deep-blue spine stamped with a gold star."},
+      {"speaker": "", "text": "Pull the star book?", "choices": [{"text": "Pull the star book", "value": "pull"}, {"text": "Leave it", "value": "leave"}]}
+    ],
+    "a1_lib_shelf_m": [
+      {"speaker": "", "text": "Order commentaries in brown leather. Among them, one red spine with a gold sun."},
+      {"speaker": "", "text": "Pull the sun book?", "choices": [{"text": "Pull the sun book", "value": "pull"}, {"text": "Leave it", "value": "leave"}]}
+    ],
+    "a1_lib_shelf_e": [
+      {"speaker": "", "text": "Order commentaries in brown leather. Among them, one black spine with a small white moon."},
+      {"speaker": "", "text": "Pull the moon book?", "choices": [{"text": "Pull the moon book", "value": "pull"}, {"text": "Leave it", "value": "leave"}]}
+    ],
+    "a1_lib_pull_1": [
+      {"speaker": "", "text": "The book tips forward and stays there. Something clicks inside the wall."}
+    ],
+    "a1_lib_pull_2": [
+      {"speaker": "", "text": "Another click, deeper in."}
+    ],
+    "a1_lib_pull_wrong": [
+      {"speaker": "", "text": "The books slide back into line on their own, all of them at once."}
+    ],
+    "a1_lib_solved": [
+      {"speaker": "", "text": "The third click is loud. The east bookcase rolls aside on hidden wheels."},
+      {"speaker": "", "text": "Behind it, a narrow stair goes down."}
+    ],
+    "a1_annex_bookmark": [
+      {"speaker": "", "text": "A faded silk bookmark. Three shapes are stitched down it, top to bottom:"},
+      {"speaker": "", "text": "a pale crescent, a gold star, and something round and red."}
+    ],
+    "a1_annex_case_plain": [
+      {"speaker": "", "text": "Bound sermons, thick with dust. The last case before the east wall, and the dullest of the lot."}
+    ],
+    "a1_annex_case": [
+      {"speaker": "", "text": "The last case, beside the east torch. The floor at its foot is worn in a curve, as if it has swung."},
+      {"speaker": "", "text": "Push the case?", "choices": [{"text": "Push the case", "value": "push"}, {"text": "Leave it", "value": "leave"}]}
+    ],
+    "a1_annex_case_a": [
+      {"speaker": "", "text": "Rite calendars, one for every year. The pages for the lost years have been glued shut."}
+    ],
+    "a1_annex_case_b": [
+      {"speaker": "", "text": "Hymnals in a dozen sizes. Somebody has pencilled a small, rude drawing in the margin of every one."}
+    ],
+    "a1_annex_lore": [
+      {"speaker": "", "text": "A thin brown book among the sermons: NOTES OF BROTHER ANSELM, KEEPER OF THE ANNEX."},
+      {"speaker": "", "text": "Most pages are cut out. One entry is left: \"What the Prior would not burn, I keep behind the last case."},
+      {"speaker": "", "text": "It swings, if you know to push. I have worn the floor to show me. The east torch is my landmark. Tell no one.\""}
+    ],
+    "a1_annex_case_push": [
+      {"speaker": "", "text": "It rolls aside far more easily than it should. There is a low space behind it."}
+    ],
+    "a1_annex_shelf": [
+      {"speaker": "", "text": "Empty shelves, wiped clean. Whatever lived here was taken out in a hurry, or in shame."}
+    ],
+    "a1_nook_lantern": [
+      {"speaker": "", "text": "An iron lantern with the Order's sun on its little door."},
+      {"speaker": "", "text": "Something inside glows, and the glow shrinks away from her."},
+      {"speaker": "", "text": "Open the little door?", "choices": [{"text": "Open the little door", "value": "open"}, {"text": "Leave it", "value": "leave"}]}
+    ],
+    "a1_nook_free": [
+      {"speaker": "", "text": "The latch is stiff, and then it isn't."},
+      {"speaker": "", "text": "Something small and bright tumbles out, round as a dumpling, with far too many ears."},
+      {"speaker": "", "text": "It presses a folded scrap of paper into her hand, and is gone into the stones."},
+      {"speaker": "Maren", "text": "Go on. Before anyone sees."}
+    ],
+    "a1_nook_after": [
+      {"speaker": "", "text": "The lantern hangs open and empty. The air in the little room feels lighter."}
+    ]
+  }
+}

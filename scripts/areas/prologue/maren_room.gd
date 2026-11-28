@@ -1,18 +1,19 @@
 extends Node2D
 ## Maren's room, first night. Edrin says goodnight and locks her in; the moment she is alone the
 ## crow is on the sill. The candle puzzle opens the passage behind the mirror; walking into it
-## ends the prologue (end card, then back to the title).
+## ends the prologue: the "End of the prologue" card, then the Act 1 card, then the servants' passage (Act 1).
 
 const NpcWalker := preload("res://scripts/characters/npc_walker.gd")
 const LEFT_FLAG := "prologue.edrin_left"
 const SOLVED_FLAG := "prologue.candles_solved"
 const DONE_FLAG := "prologue.done"
-## Edrin's way out as waypoint corners: from his spot (11,12) down to the door row, then along it
-## to the door cell. `_exit_steps` expands the corners into single-cell steps.
-const EDRIN_EXIT := [Vector2i(11, 13), Vector2i(10, 13)]
+## Edrin's way out as waypoint corners: from his spot (11,12) east along row 12, up column 17 past the
+## wardrobe, then to the door cell in the north wall (18,5). `_exit_steps` expands the corners into
+## single-cell steps.
+const EDRIN_EXIT := [Vector2i(17, 12), Vector2i(17, 7), Vector2i(18, 7), Vector2i(18, 5)]
 
-## How long the "End of the prologue" card stays before the title (tests shorten it).
-var end_card_seconds := 3.0
+## How long the "End of the prologue" card stays before the Act 1 card (tests shorten it).
+var end_card_seconds := 2.0
 var ending := false
 
 @onready var edrin: Node2D = $Edrin
@@ -135,7 +136,7 @@ func _end_prologue() -> void:
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.add_child(bg)
 	var label := Label.new()
-	label.text = "End of the prologue"
+	label.text = Dialogue.text_of("prologue_card_end")
 	label.set_anchors_preset(Control.PRESET_FULL_RECT)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -150,7 +151,9 @@ func _end_prologue() -> void:
 	await tw.finished
 	await get_tree().create_timer(end_card_seconds).timeout
 	var mgr := get_tree().get_first_node_in_group("area_manager")
-	if mgr != null and mgr.has_method("return_to_title"):
-		await mgr.return_to_title()
-	card.queue_free()
+	if mgr != null and mgr.has_method("end_chapter"):
+		# The Act 1 card fades in over this one; Main then enters the passage behind it.
+		await mgr.end_chapter("a1_card_start", "act1_passage", "from_mirror")
+	if is_instance_valid(card):
+		card.queue_free()
 	ending = false

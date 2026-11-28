@@ -1,0 +1,76 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/journal_book.gd" id="1"]
+
+[node name="JournalBook" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1")
+
+[node name="Desk" type="TextureRect" parent="."]
+layout_mode = 0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Book" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="LeftPage" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="LeftPage"]
+layout_mode = 0
+
+[node name="Picture" type="TextureRect" parent="LeftPage"]
+layout_mode = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heading" type="Label" parent="LeftPage"]
+layout_mode = 0
+
+[node name="Body" type="Label" parent="LeftPage"]
+layout_mode = 0
+
+[node name="More" type="Label" parent="LeftPage"]
+layout_mode = 0
+
+[node name="PageNo" type="Label" parent="LeftPage"]
+layout_mode = 0
+
+[node name="RightPage" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="RightPage"]
+layout_mode = 0
+
+[node name="Picture" type="TextureRect" parent="RightPage"]
+layout_mode = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heading" type="Label" parent="RightPage"]
+layout_mode = 0
+
+[node name="Body" type="Label" parent="RightPage"]
+layout_mode = 0
+
+[node name="More" type="Label" parent="RightPage"]
+layout_mode = 0
+
+[node name="PageNo" type="Label" parent="RightPage"]
+layout_mode = 0

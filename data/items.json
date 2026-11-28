@@ -1,0 +1,28 @@
+{
+	"items": {
+		"debug_pebble": {
+			"name": "Smooth Pebble",
+			"description": "A placeholder for testing the satchel. Delete this entry from data/items.json when real items exist.",
+			"max_stack": 99,
+			"icon": ""
+		},
+		"servant_key": {
+			"name": "Small Iron Key",
+			"description": "From a nail in the servants' passage. Small, plain, well used.",
+			"max_stack": 1,
+			"icon": ""
+		},
+		"library_key": {
+			"name": "Ribboned Key",
+			"description": "Found behind the portrait of the girl with the bird. The ribbon was blue once.",
+			"max_stack": 1,
+			"icon": ""
+		},
+		"charcoal": {
+			"name": "Charcoal Stick",
+			"description": "For marking candle tallies. It blackens everything it touches.",
+			"max_stack": 1,
+			"icon": ""
+		}
+	}
+}

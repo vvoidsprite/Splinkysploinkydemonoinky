@@ -106,6 +106,39 @@ func _init() -> void:
 	f.close()
 	check("S7 minimal good file still loadable", not SS.slot_summary(15)["damaged"] and not SS.load_slot(15).is_empty())
 
+	# S8: wrong-typed state sections read as unreadable; a v1 file with no items/journal still loads
+	var s8_cases := {
+		16: {"items": []},
+		17: {"journal": {}},
+		18: {"flags": []},
+		19: {"devotion": "x"},
+		4: {"talked": 3},
+		2: {"crow_pool_index": []},
+		1: {"items": "x"},
+	}
+	for n in s8_cases:
+		f = FileAccess.open(SS.slot_path(n), FileAccess.WRITE)
+		f.store_string(JSON.stringify({"version": 1, "area_id": "gate", "cell": [1, 2], "facing": "down", "state": s8_cases[n]}))
+		f.close()
+		check("S8 bad state section slot %d unreadable" % n, SS.slot_summary(n)["damaged"] and SS.load_slot(n).is_empty())
+	f = FileAccess.open(SS.slot_path(15), FileAccess.WRITE)
+	f.store_string(JSON.stringify({"version": 1, "area_id": "gate", "cell": [1, 2], "facing": "down",
+		"state": {"flags": {"a": true}, "talked": {}, "devotion": 0, "crow_pool_index": {}}}))
+	f.close()
+	var old_save: Dictionary = SS.load_slot(15)
+	check("S8 v1 file without items/journal still loadable", not old_save.is_empty())
+	var OG: Node = load("res://scripts/core/game_state.gd").new()
+	OG.from_dict(old_save["state"])
+	check("S8 old save loads with empty items and the start entry", OG.items.is_empty()
+		and OG.journal == ["childhood_shadow_dog"])
+	OG.free()
+	f = FileAccess.open(SS.slot_path(16), FileAccess.WRITE)
+	f.store_string(JSON.stringify({"version": 1, "area_id": "gate", "cell": [1, 2], "facing": "down",
+		"state": {"items": {"debug_pebble": 2}, "journal": ["childhood_shadow_dog"], "devotion": 1.0}}))
+	f.close()
+	check("S8 good items/journal state is loadable", not SS.slot_summary(16)["damaged"])
+	check("S8 saved state carries items and journal", back["state"].has("items") and back["state"].has("journal"))
+
 	# S5 (after save)
 	check("S5 any_saves true after save", SS.any_saves())
 

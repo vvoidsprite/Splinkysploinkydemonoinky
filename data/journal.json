@@ -1,0 +1,73 @@
+{
+	"entries": [
+		{
+			"id": "childhood_shadow_dog",
+			"title": "The Shadow Dog",
+			"heading": "Copied from my old diary",
+			"image": "res://assets/journal/shadow_dog_drawing.png",
+			"start": true,
+			"unlock_flag": "",
+			"text": [
+				"I was not allowed on the old stair behind the chapel. I went down anyway, because I wanted to know where the cold came from. Then my candle went out, and I was alone with the dark.",
+				"Something in the dark was breathing. I tucked my thumbs into my fists, the way Mother says a Lichkin girl must not, and I did not cry. Not very much.",
+				"Then it came out. A dog, tall as a pony, made all of shadow, with two small lights for eyes. I thought it had come to eat me. It lay down instead, and put its nose on my shoe, very gently, as if my shoe might break.",
+				"I stayed until I was not frightened any more. It was warm. Shadows are not supposed to be warm. When I stood up it walked me back to the door at the top of the stair, and stopped there, and would not come through.",
+				"I asked if it would be there tomorrow. It looked at the door for a long time.",
+				"I drew it so I would not forget. I have not told Mother.",
+				"(Underneath, in my hand as it is now:) I never forgot. I still have not told her."
+			]
+		},
+		{
+			"id": "caldris_right_thing",
+			"hand": "caldris",
+			"title": "Doing the right thing?",
+			"heading": "",
+			"unlock_flag": "act1.caldris_page_1",
+			"text": [
+				"They tell you the right thing is the sun. They told her that too. The girl with the bird.",
+				"She had a game. You can say it like a song:",
+				"Moon first, the one that's kind at night. Then star, that only comes out when it is dark. Sun last, though it shouts to be first.",
+				"Pull them that way. Was that wrong? Or was it the right thing?"
+			]
+		},
+		{
+			"id": "spell_verse_1",
+			"hand": "verse",
+			"title": "Spell verse (1)",
+			"heading": "Pasted in",
+			"unlock_flag": "act1.bound1_freed",
+			"text": [
+				"Love bars the door and keeps him in;",
+				"her hand shall turn the key on him.",
+				"(The paper is soft as cloth and smells of candle smoke.)"
+			]
+		},
+		{
+			"id": "old_faith_crypt_1",
+			"hand": "maren",
+			"title": "Old Faith crypt (1)",
+			"heading": "Copied by rubbing",
+			"unlock_flag": "act1.crypt1_copied",
+			"text": [
+				"From the wall of the little crypt under the old shrine.",
+				"The Order's books read this mark as OBEY. I was taught it that way. But the stem is wrong for that.",
+				"It curls back into itself, the way their old word for an open hand does. It does not say obey.",
+				"It says LOVE.",
+				"More marks follow, worn away. I think this is the first word of something."
+			]
+		},
+		{
+			"id": "leak_1",
+			"hand": "leak",
+			"title": "",
+			"heading": "",
+			"unlock_flag": "act1.j1_done",
+			"text": [
+				"STAY STAY STAY STAY STAY STAY",
+				"STAY STAY STAY STAY",
+				"STAY STAY",
+				"STAY"
+			]
+		}
+	]
+}

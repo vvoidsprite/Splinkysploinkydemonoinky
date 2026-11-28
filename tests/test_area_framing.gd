@@ -161,4 +161,13 @@ func _run() -> void:
 	check("F7 forest mixes at least 6 kinds of tree", kinds.size() >= 6, str(kinds.size()))
 
 	print("DONE fails=%d" % fails)
+	await finish()
+
+
+## Frees the main scene and its area cache before quitting, so the process exits cleanly (code 0 or 1).
+func finish() -> void:
+	M._clear_cache()
+	M.queue_free()
+	await physics_frame
+	await physics_frame
 	quit(1 if fails > 0 else 0)

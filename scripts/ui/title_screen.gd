@@ -1,5 +1,5 @@
 extends CanvasLayer
-## Title screen: "Lychkin" in plain text, then New Game / Continue / Quit.
+## Title screen: "Lichkin" in plain text, then New Game / Continue / Quit.
 ## API used by Main: open(), close(), is_open, signals new_game and load_requested(slot).
 ## Up/Down moves, interact chooses. Continue is greyed out when there are no saves;
 ## otherwise it opens the save menu in load mode.

@@ -6,7 +6,7 @@
       {"speaker": "Edrin", "text": "I aired the room out myself. The damp gets into everything here. Even the hymnals."},
       {"speaker": "Maren", "text": "It's colder than I remember."},
       {"speaker": "Edrin", "text": "You've been here before? Of course. You'd have been very small. Forgive me."},
-      {"speaker": "Edrin", "text": "They say there's no hurry about the Rite. Rest first. I'll be just down the hall if you need an extra pair of hands."},
+      {"speaker": "Edrin", "text": "They say there's no hurry about the Rite. Rest first. I'll be just down the hall if you need me."},
       {"speaker": "", "text": "Edrin bows, a little too low, and goes."}
     ],
     "crow_first": [
@@ -26,7 +26,7 @@
     "drawer": [{"speaker": "", "text": "Candle stubs, each one burned down to exactly the same line."}],
     "bed": [{"speaker": "", "text": "The sheets are turned down. On the pillow, a pressed lily of the Order, still perfectly white."}],
     "mirror": [{"speaker": "", "text": "A cloth hangs over the mirror. It has been nailed down at the corners."}],
-    "portrait": [{"speaker": "", "text": "A Lychkin holder, painted in full vestments. The face has been painted over in white. Carefully."}],
+    "portrait": [{"speaker": "", "text": "A Lichkin holder, painted in full vestments. The face has been painted over in white. Carefully."}],
     "cabinet_warning": [
       {"speaker": "", "text": "A reliquary cabinet, chained shut. Something inside shifts its weight against the doors."},
       {"speaker": "Maren", "text": "The priests should have the key to this."}
@@ -49,7 +49,6 @@
       {"speaker": "Edrin", "text": "This way."}
     ],
     "hall_hooks": [{"speaker": "", "text": "A row of coat hooks. One still holds a child's coat, far too small and far too clean."}],
-    "hall_hymnboard": [{"speaker": "", "text": "A hymn board. The numbers have been taken down and stacked face-down beneath it."}],
     "edrin_goodnight": [
       {"speaker": "Edrin", "text": "This is yours. I aired it out myself."},
       {"speaker": "Edrin", "text": "There's... a custom, the first night. The door is locked until the morning bell. I'll let you out myself."},
@@ -75,8 +74,10 @@
     ],
     "crow_saved": [{"speaker": "Crow", "text": "Kept. I've had a lot of practice holding on to things."}],
     "crow_declined": [{"speaker": "Crow", "text": "Then I'll only watch."}],
-    "room_prayer": [{"speaker": "", "text": "The Order's evening prayer, pinned above the table: \"We obey, we endure, we give, and so the Light is kept.\" Someone has scratched out every third word."}],
-    "room_sill_carving": [{"speaker": "", "text": "Small letters cut into the sill, at a child's eye height: \"Give first. Then hold on. Then do as you're told, last of all, and someone will come to sit with you.\""}],
+    "room_prayer": [{"speaker": "", "text": "The Order's evening prayer, pinned above the table: \"We obey, we endure, we give, and so the Light is kept.\""},
+      {"speaker": "", "text": "Someone has scratched out every third word."}],
+    "room_sill_carving": [{"speaker": "", "text": "Small letters cut into the sill, at a child's eye height: \"Give first. Then hold on."},
+      {"speaker": "", "text": "Then do as you're told, last of all, and someone will come to sit with you.\""}],
     "candle_plaque_obey": [{"speaker": "", "text": "A candle in an iron cup. Carved beneath it: OBEY."}],
     "candle_plaque_endure": [{"speaker": "", "text": "A candle in an iron cup. Carved beneath it: ENDURE."}],
     "candle_plaque_give": [{"speaker": "", "text": "A candle in an iron cup. Carved beneath it: GIVE."}],
@@ -84,6 +85,7 @@
     "candles_right": [{"speaker": "", "text": "The flames stand very straight. Behind the cloth, a nail drops to the floor. Then another."}],
     "room_mirror_open": [{"speaker": "", "text": "The cloth falls. There is no glass behind it, only a low passage, and cold air."}],
     "room_feather": [{"speaker": "", "text": "A black feather on the sill. It leaves no dust on your fingers, though it should."}],
-    "door_locked_room": [{"speaker": "", "text": "Locked. From the outside."}]
+    "door_locked_room": [{"speaker": "", "text": "Locked. From the outside."}],
+    "prologue_card_end": [{"speaker": "", "text": "End of the prologue"}]
   }
 }

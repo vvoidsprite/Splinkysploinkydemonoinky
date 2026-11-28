@@ -3,6 +3,10 @@ extends Area2D
 
 signal opened
 
+## Conversation ids, so each area can word its own cabinet (the defaults keep the manor room working).
+@export var warning_conversation_id := "cabinet_warning"
+@export var open_conversation_id := "cabinet_open"
+
 var _stage := 0
 var _busy := false
 
@@ -15,7 +19,7 @@ func interact(_player) -> void:
 	if _busy or _stage >= 2:
 		return
 	_busy = true
-	var conversation := "cabinet_warning" if _stage == 0 else "cabinet_open"
+	var conversation := warning_conversation_id if _stage == 0 else open_conversation_id
 	var dialogue := get_node_or_null("/root/Dialogue")
 	if dialogue != null:
 		dialogue.play(conversation)

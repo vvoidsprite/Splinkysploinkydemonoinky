@@ -15,3 +15,4 @@ When running `grill-with-docs` (or its `grilling` skill), ask every question thr
 - Adding or changing a feature: use the `building-features` skill.
 - Proposing ideas, story, art or tone: [docs/creative-direction.md](docs/creative-direction.md)
 - Running Godot, MCP setup, file handling: [docs/godot.md](docs/godot.md)
+- Building maps, furnishing rooms, finding furniture art: [docs/furnishing-rooms.md](docs/furnishing-rooms.md)

@@ -12,6 +12,18 @@ const AREAS := {
 	"gate": "res://scenes/areas/prologue/gate.tscn",
 	"entrance_hall": "res://scenes/areas/prologue/entrance_hall.tscn",
 	"maren_room": "res://scenes/areas/prologue/maren_room.tscn",
+	"act1_crypt1": "res://scenes/areas/act1/crypt1.tscn",
+	"act1_shrine": "res://scenes/areas/act1/shrine.tscn",
+	"act1_vestry": "res://scenes/areas/act1/vestry.tscn",
+	"act1_chapel": "res://scenes/areas/act1/chapel.tscn",
+	"act1_lower_hall": "res://scenes/areas/act1/lower_hall.tscn",
+	"act1_bound_nook": "res://scenes/areas/act1/bound_nook.tscn",
+	"act1_library_annex": "res://scenes/areas/act1/library_annex.tscn",
+	"act1_library": "res://scenes/areas/act1/library.tscn",
+	"act1_schoolroom": "res://scenes/areas/act1/schoolroom.tscn",
+	"act1_study": "res://scenes/areas/act1/study.tscn",
+	"act1_gallery": "res://scenes/areas/act1/gallery.tscn",
+	"act1_passage": "res://scenes/areas/act1/passage.tscn",
 }
 const START_AREA := "gate"
 const START_SPAWN := "start"
@@ -29,12 +41,30 @@ var _extra_areas := {}  # id -> scene path, added by register_area (tests and to
 @onready var _fade: ColorRect = $Fade/Rect
 @onready var _title = $TitleScreen
 @onready var _save_menu = $SaveMenu
+@onready var _menu = $GameMenu
 
 
 func _ready() -> void:
 	_title.new_game.connect(start_new_game)
 	_title.load_requested.connect(_on_load_requested)
+	_menu.can_open = can_open_menu
+	_menu.return_to_title_requested.connect(return_to_title)
+	_menu.closed.connect(_on_menu_closed)
+	_menu.item_chosen.connect(_player.use_item)
 	_show_title()
+
+
+## The in-game menu opens only in free roam: not on the title, in dialogue, during walks, cutscenes,
+## fades, the crow's save list or a chase.
+func can_open_menu() -> bool:
+	return (not busy and current_area != null and not _title.is_open
+			and not _save_menu.is_open and not Dialogue.is_open
+			and not _player.frozen and _player.can_interact and not get_tree().paused)
+
+
+func _on_menu_closed() -> void:
+	# Keys held while navigating the menu must not make Maren walk.
+	_player.hold_until_release = true
 
 
 func _show_title() -> void:
@@ -46,6 +76,8 @@ func _show_title() -> void:
 
 ## Back to the title screen (fades out, drops the current area).
 func return_to_title() -> void:
+	if _menu.is_open:
+		_menu.close()
 	if busy:
 		return
 	busy = true
@@ -59,6 +91,8 @@ func return_to_title() -> void:
 
 
 func start_new_game() -> void:
+	if _menu.is_open:
+		_menu.close()
 	if busy or not _area_exists(START_AREA):
 		push_warning("Main: cannot start a new game (busy, or area '%s' missing)" % START_AREA)
 		return
@@ -82,6 +116,8 @@ func _on_load_requested(slot: int) -> void:
 ## Restores a save (the dictionary from SaveSystem.load_slot). Returns false if it can't be used;
 ## then nothing has changed and the title stays open. Synchronous; the fade-in from black plays after.
 func load_game(data: Dictionary) -> bool:
+	if _menu.is_open:
+		_menu.close()
 	var area_id := str(data.get("area_id", ""))
 	var c = data.get("cell")
 	var state = data.get("state")
@@ -284,3 +320,110 @@ func _exit_tree() -> void:
 	for a in _cache.values():
 		if is_instance_valid(a) and a.get_parent() == null:
 			a.free()
+
+
+# --- Chapter cards and story scares -----------------------------------------------------------
+
+## How long a chapter card stays before it moves on by itself (a press of interact moves on sooner).
+var card_seconds := 4.0
+## Set while a chapter card is up (tests read it).
+var card_open := false
+
+
+## A black card with the text of conversation `card_id` fades in; after a press of interact (or
+## card_seconds) the game goes on: back to the title when next_area is "", else into that area at that
+## spawn, behind the card, which then fades out. Awaitable. It enters the area itself (not through
+## go_to, which refuses while the player is frozen).
+func end_chapter(card_id: String, next_area := "", next_spawn := "") -> void:
+	if card_open:
+		return
+	card_open = true
+	_player.frozen = true
+	_player.velocity = Vector2.ZERO
+	var card := CanvasLayer.new()
+	card.name = "ChapterCard"
+	card.layer = 90
+	card.process_mode = Node.PROCESS_MODE_ALWAYS
+	var bg := ColorRect.new()
+	bg.color = Color.BLACK
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.add_child(bg)
+	var label := Label.new()
+	label.name = "Text"
+	label.text = Dialogue.text_of(card_id)
+	label.set_anchors_preset(Control.PRESET_FULL_RECT)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.add_child(label)
+	bg.modulate.a = 0.0
+	label.modulate.a = 0.0
+	add_child(card)
+	var tw_in := create_tween().set_parallel()
+	tw_in.tween_property(bg, "modulate:a", 1.0, 0.8)
+	tw_in.tween_property(label, "modulate:a", 1.0, 0.8)
+	await tw_in.finished
+	await _wait_interact_or_seconds(card_seconds)
+	if next_area == "":
+		# The end card is followed by a "To be continued" card on the same black, then the title.
+		if Dialogue.text_of("a1_card_tbc") != "":
+			var tw_swap := create_tween()
+			tw_swap.tween_property(label, "modulate:a", 0.0, 0.4)
+			await tw_swap.finished
+			label.text = Dialogue.text_of("a1_card_tbc")
+			var tw_tbc := create_tween()
+			tw_tbc.tween_property(label, "modulate:a", 1.0, 0.6)
+			await tw_tbc.finished
+			await _wait_interact_or_seconds(card_seconds)
+		await return_to_title()
+		var tw_out := create_tween().set_parallel()
+		tw_out.tween_property(bg, "modulate:a", 0.0, 0.5)
+		tw_out.tween_property(label, "modulate:a", 0.0, 0.5)
+		await tw_out.finished
+	elif _area_exists(next_area):
+		busy = true
+		area_leaving.emit(current_id, next_area)
+		_enter(next_area, next_spawn)
+		var tw_text := create_tween()
+		tw_text.tween_property(label, "modulate:a", 0.0, 0.4)
+		await tw_text.finished
+		var tw_bg := create_tween()
+		tw_bg.tween_property(bg, "modulate:a", 0.0, 0.8)
+		await tw_bg.finished
+		_resume_play()
+		area_entered.emit(next_area)
+	else:
+		push_warning("Main: end_chapter cannot enter area '%s'" % next_area)
+		_player.frozen = false
+	card.queue_free()
+	card_open = false
+
+
+## Waits for a press of interact, or for `seconds` of real time, whichever comes first.
+func _wait_interact_or_seconds(seconds: float) -> void:
+	var state := {"done": false}
+	var on_input := func(event: InputEvent) -> void:
+		if event.is_action_pressed("interact") and not event.is_echo():
+			state["done"] = true
+	# A tiny listener node: Main itself must not swallow the interact press for anything else.
+	var listener := Node.new()
+	listener.set_script(preload("res://scripts/core/input_listener.gd"))
+	listener.callback = on_input
+	add_child(listener)
+	var t := 0.0
+	while not state["done"] and t < seconds:
+		await get_tree().process_frame
+		t += get_process_delta_time()
+	listener.queue_free()
+
+
+## The story takes the journal: the book opens on open_entry_id, its page turns red and is overwritten
+## by the leak entry, the book shakes and slams shut. The player is frozen throughout and free after.
+## Awaitable. (The caller sets the flag that unlocks the leak page afterwards.)
+func play_journal_scare(open_entry_id: String, leak_entry_id: String) -> void:
+	_player.frozen = true
+	_player.velocity = Vector2.ZERO
+	await _menu.play_scare(open_entry_id, leak_entry_id)
+	_player.hold_until_release = true
+	_player.frozen = false

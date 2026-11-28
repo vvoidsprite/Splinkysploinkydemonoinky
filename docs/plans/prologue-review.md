@@ -84,7 +84,7 @@ All tests use their own throwaway save folders, so they never touch the player's
 
 ## What the owner should check by eye
 
-1. **Title screen.** Does "Lychkin" plus three options look acceptable as a placeholder? Continue is greyed out on a fresh install.
+1. **Title screen.** Does "Lichkin" plus three options look acceptable as a placeholder? Continue is greyed out on a fresh install.
 2. **Gate.**
    - Does the dusk tint read as dusk, and is the cathedral shape legible?
    - Can you find the lily, bell rope and cathedral without help?

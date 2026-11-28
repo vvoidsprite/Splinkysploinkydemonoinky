@@ -113,7 +113,8 @@ func run() -> void:
 	var hall: Node2D = M.current_area
 	await wait_until(func(): return hall.get_node("RoomExit").enabled and not P.frozen, 1200)
 	check("R3 hall door points at Maren's room", hall.get_node("RoomExit").target_area == "maren_room" and hall.get_node("RoomExit").enabled)
-	P.place_at(NavGrid.center_of(Vector2i(31, 8)))
+	hall.cutscene_speed = 10.0  # the stair cutscene plays slowly for real; speed it up here
+	P.place_at(NavGrid.center_of(Vector2i(6, 8)))
 	P.face("up")
 	Input.action_press("move_up")
 	var in_room: bool = await wait_until(func(): return M.current_id == "maren_room" and not M.busy, 300)
@@ -121,7 +122,7 @@ func run() -> void:
 	check("R4 walking through the hall door reaches Maren's room", in_room)
 	if not in_room:
 		print("DONE fails=%d" % fails)
-		quit(1)
+		await finish()
 		return
 
 	# --- First night ---
@@ -132,12 +133,21 @@ func run() -> void:
 	check("R5b small bedroom, black border", room.get_meta("area_size") == Vector2i(384, 256) and room.get_meta("border") == "black")
 	# Furniture blocks its cells; every other floor cell (cols 2-21, rows 6-13) is reachable from the spawn.
 	var space := room.get_world_2d().direct_space_state
-	var furniture: Array[Vector2i] = [Vector2i(16, 6), Vector2i(17, 6), Vector2i(18, 6), Vector2i(19, 6), Vector2i(20, 6),
-		Vector2i(19, 7), Vector2i(20, 7), Vector2i(19, 8), Vector2i(20, 8), Vector2i(19, 9), Vector2i(20, 9), Vector2i(2, 9)]
+	var furniture: Array[Vector2i] = [Vector2i(16, 6), Vector2i(17, 6), Vector2i(18, 8), Vector2i(19, 8)]
+	for y in range(6, 9):
+		for x in range(20, 22):
+			furniture.append(Vector2i(x, y))
+	for y in range(8, 11):
+		for x in range(2, 5):
+			furniture.append(Vector2i(x, y))
+	for y in range(10, 12):
+		for x in range(19, 22):
+			furniture.append(Vector2i(x, y))
+	furniture.append_array([Vector2i(2, 11), Vector2i(3, 11), Vector2i(2, 12), Vector2i(3, 12), Vector2i(4, 12), Vector2i(18, 11), Vector2i(20, 12)])
 	var furniture_ok := true
 	for c in furniture:
 		furniture_ok = furniture_ok and NavGrid.tile_blocked(space, c)
-	check("R5c bed, chest, wardrobe, nightstand and washstand block their cells", furniture_ok)
+	check("R5c wardrobe, bedside table, bed, bookshelf, washstand, floor candles, desk, stool and armchair block their cells", furniture_ok)
 	var seen := {Vector2i(10, 12): true}
 	var queue: Array[Vector2i] = [Vector2i(10, 12)]
 	while not queue.is_empty():
@@ -184,10 +194,10 @@ func run() -> void:
 
 	# --- Examinables ---
 	var targets := {
-		"Prayer": [Vector2i(18, 7), "up"],
+		"Prayer": [Vector2i(18, 7), "down"],
 		"SillCarving": [Vector2i(3, 6), "up"],
 		"Mirror": [Vector2i(14, 6), "up"],
-		"Door": [Vector2i(10, 12), "down"],
+		"Door": [Vector2i(18, 6), "up"],
 		"SaveCrow": [Vector2i(4, 6), "up"],
 		"Candles/Obey": [Vector2i(7, 6), "up"],
 		"Candles/Endure": [Vector2i(9, 6), "up"],
@@ -252,15 +262,26 @@ func run() -> void:
 	await frames(10)
 	check("R35 solved again after load", G.get_flag("prologue.candles_solved"))
 	room.end_card_seconds = 0.2
+	M.card_seconds = 0.3
+	M.register_area("act1_passage", "res://scenes/areas/manor_room.tscn")
 	P.place_at(NavGrid.center_of(Vector2i(14, 7)))
 	P.face("up")
 	await frames(3)
 	Input.action_press("move_up")
 	check("R36 walking into the passage sets prologue.done", await wait_until(func(): return G.get_flag("prologue.done"), 180))
 	Input.action_release("move_up")
-	check("R37 end card shown", room.get_node_or_null("EndCard") != null and room.get_node("EndCard").get_child(1).text == "End of the prologue")
-	check("R38 then back at the title", await wait_until(func(): return M.current_id == "" and not M.busy, 400))
+	check("R37 end card shown", room.get_node_or_null("EndCard") != null and room.get_node("EndCard").get_child(1).text == D.text_of("prologue_card_end"))
+	check("R38 then on to the Act 1 passage", await wait_until(func(): return M.current_id == "act1_passage" and not M.busy, 600))
 
 	wipe(SS.save_dir)
 	print("DONE fails=%d" % fails)
+	await finish()
+
+
+## Frees the main scene and its area cache before quitting, so the process exits cleanly (code 0 or 1).
+func finish() -> void:
+	M._clear_cache()
+	M.queue_free()
+	await physics_frame
+	await physics_frame
 	quit(1 if fails > 0 else 0)

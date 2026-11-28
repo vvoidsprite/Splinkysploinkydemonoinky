@@ -46,3 +46,33 @@ Place `scenes/world/save_crow.tscn` in the area and set:
 The crow then offers `crow_save_prompt` (Keep it / Not now), opens the save menu, and writes the slot. The wording of all its lines lives in `data/dialogue.json`. The crow never explains saving or warns the player.
 
 A dialogue line can carry `choices` (`[{"text": ..., "value": ...}]`); the picked value is available as `Dialogue.last_choice`.
+
+## Items
+
+`data/items.json` defines every item: `{"items": {"<id>": {"name", "description", "max_stack", "icon"}}}`. The id is lower_snake_case and never shown to the player. `max_stack` defaults to 99 and `icon` is reserved (empty string or a `res://` path). To add an item, add an entry to that file. `debug_pebble` is a test item and can be deleted.
+
+`GameState` carries what Maren holds in `items` (id to count, in pickup order): `add_item(id, count)`, `remove_item(id, count)`, `has_item`, `item_count`, `inventory_list()` (for the Items page) and the signal `inventory_changed(item_id, count)`. Unknown ids and counts below 1 are refused, and counts are clamped to `max_stack`. Saves hold `state.items` as `{id: count}`. Old saves without it load with no items.
+
+## Journal
+
+`data/journal.json` holds Maren's diary entries, shown in file order: `{"entries": [{"id", "title", "heading", "image", "start", "unlock_flag", "text"}]}`. `text` is a string or an array of paragraphs (joined with a blank line). `heading` and `image` are optional. `start: true` unlocks the entry at New Game, and `unlock_flag` unlocks it as soon as that story flag is set. To add an entry, add it to the file; from code use `GameState.add_journal_entry(id)`. `journal_list()` feeds the book and `journal_changed(entry_id)` fires when an entry is newly unlocked. The journal is a diary of memories and observations, never a quest log.
+
+Saves hold `state.journal` as a list of unlocked ids. Old saves without it load with the start entries plus any entries whose flag is already set. Loading never crashes on a hand-edited or damaged save: wrong-typed sections become empty and unknown or duplicate entries are dropped. A save whose `flags`, `talked`, `crow_pool_index` or `items` is not an object, whose `journal` is not a list, or whose `devotion` is not a number reads as unreadable.
+
+## Settings
+
+The `Settings` autoload (`scripts/core/settings.gd`) keeps master, music and sound volume (0 to 10), fullscreen and text speed (slow, normal, fast, instant) in `user://settings.cfg`, a separate file that is never part of a save. A missing or damaged value falls back to its default. `Settings.chars_per_sec()` drives the dialogue typing speed (0 means the whole line at once).
+
+Note for scripts: the databases (`scripts/core/item_db.gd`, `scripts/core/journal_db.gd`) re-read their file with `reload_data()`. A function named `reload()` would clash with the engine's own `Script.reload()`.
+
+## Act 1 state
+
+Act 1 adds nothing to the save format (`SAVE_VERSION` stays 1): it is only new keys in `flags`, `items` and `journal`. Old saves lack them, and every reader treats "missing" as false or empty.
+
+- **Flags (upper floor):** `act1.started`, `act1.servant_key_taken`, `act1.passage_door_open`, `act1.clock_hour`, `act1.clock_minute` (where Maren left the gallery clock hands, as text), `act1.clock_solved`, `act1.caldris_page_1` (unlocks the Caldris journal page), `act1.library_door_open`, `act1.library_pulls`, `act1.library_solved`, `act1.annex_lore_read` (Brother Anselm's notes were read), `act1.annex_case_moved`, `act1.bound1_freed` (unlocks the pasted-in spell verse). `ui.item_lesson_done` remembers that the "how to use an item" hint was shown.
+- **Flags (lower floor):** `act1.met_edrin_chapel`, `act1.charcoal_taken`, `act1.chase_done`, `act1.mirror_solved`, `act1.crypt1_copied` (unlocks the crypt page), `act1.j1_done` (unlocks the leak page), `act1.done`.
+- **Strings, not numbers.** JSON turns every number into a decimal, so flags that need a list or a position are stored as text: `act1.library_pulls` is e.g. `"moon,star"` (reset to `""` on a wrong pull), and the mirror puzzle keeps `act1.mirror.candle`, `.banner` and `.table` as `"x,y"` in the shrine's slot coordinates. A missing position means the piece is at its start.
+- **Items:** `servant_key`, `library_key`, `charcoal` (all max stack 1; `data/items.json`).
+- **Journal entries** (`data/journal.json`, with a `hand` field: maren, caldris, verse, leak or order): `caldris_right_thing`, `spell_verse_1`, `old_faith_crypt_1`, `leak_1`.
+- **Crow:** both Act 1 crows (gallery and lower hall) share `crow_id = "act1_crow"`, so the repeat lines keep cycling across the two spots.
+- **Dialogue** lives in `data/dialogue/act1_*.json`, merged into the main file by `dialogue_box.gd` (`EXTRA_FILES`).

@@ -1,0 +1,258 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/areas/act1/bound_nook.gd" id="1_u5n4i"]
+[ext_resource type="Script" path="res://scripts/world/tile_painter.gd" id="2_gjqnv"]
+[ext_resource type="Texture2D" path="res://assets/RPG_Buildings_CASTLE_v1.0/castle_interriors.png" id="3_ioiu8"]
+[ext_resource type="Texture2D" path="res://assets/castle_wall_corners.png" id="4_7dngx"]
+[ext_resource type="Texture2D" path="res://assets/furniture_derived/shr_plinth.png" id="5_0g15k"]
+[ext_resource type="Texture2D" path="res://assets/furniture_derived/lantern.png" id="6_gofsk"]
+[ext_resource type="Texture2D" path="res://assets/act1/upper/bound_placeholder.png" id="7_3lp6o"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="8_ieyve"]
+[ext_resource type="Script" path="res://scripts/world/exit.gd" id="9_5wciv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ffpk"]
+size = Vector2(32, 16)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_cmom4"]
+blend_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sy5kw"]
+size = Vector2(32, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k5mye"]
+size = Vector2(32, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4asle"]
+size = Vector2(32, 192)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yo8rt"]
+size = Vector2(32, 192)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_15n0k"]
+size = Vector2(96, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k8l80"]
+size = Vector2(96, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mv3mc"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a23pp"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fgnh1"]
+size = Vector2(32, 16)
+
+[node name="BoundNook" type="Node2D" unique_id=340513086]
+y_sort_enabled = true
+script = ExtResource("1_u5n4i")
+metadata/area_size = Vector2i(160, 192)
+metadata/area_label = "Hidden Nook"
+metadata/border = "black"
+
+[node name="Chill" type="CanvasModulate" parent="." unique_id=357379231]
+color = Color(0.55, 0.62, 0.7, 1)
+
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=1581686343]
+z_index = -1
+script = ExtResource("2_gjqnv")
+atlas = ExtResource("3_ioiu8")
+legend = {
+".": Rect2i(15, 14, 2, 2),
+"B": Rect2i(2, 8, 1, 1),
+"L": Rect2i(4, 2, 1, 1),
+"R": Rect2i(0, 2, 1, 1),
+"^": Rect2i(2, 4, 1, 1),
+"_": Rect2i(2, 0, 1, 1),
+"b": Rect2i(2, 6, 1, 1),
+"g": Rect2i(14, 38, 2, 2),
+"i": Rect2i(17, 38, 2, 2),
+"m": Rect2i(14, 35, 2, 2),
+"n": Rect2i(16, 35, 2, 2),
+"q": Rect2i(18, 35, 2, 2)
+}
+rows = PackedStringArray(" ^^^ ", "LbbbR", "LBBBR", "LqqqR", "LqqqR", " _ _ ")
+
+[node name="CornerTL" type="Sprite2D" parent="Tiles" unique_id=1163873260]
+texture = ExtResource("4_7dngx")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="CornerTR" type="Sprite2D" parent="Tiles" unique_id=1427733795]
+position = Vector2(128, 0)
+texture = ExtResource("4_7dngx")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 32)
+
+[node name="CornerBL" type="Sprite2D" parent="Tiles" unique_id=2006404417]
+position = Vector2(0, 160)
+texture = ExtResource("4_7dngx")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="CornerBR" type="Sprite2D" parent="Tiles" unique_id=817082326]
+position = Vector2(128, 160)
+texture = ExtResource("4_7dngx")
+centered = false
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+
+[node name="Floor" type="Node2D" parent="." unique_id=1647177225]
+z_index = -1
+
+[node name="Threshold2" type="ColorRect" parent="Floor" unique_id=1382106528]
+offset_left = 60.0
+offset_top = 152.0
+offset_right = 100.0
+offset_bottom = 160.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.18)
+
+[node name="ThresholdStone2" type="ColorRect" parent="Floor" unique_id=1775540747]
+offset_left = 64.0
+offset_top = 160.0
+offset_right = 96.0
+offset_bottom = 176.0
+mouse_filter = 2
+color = Color(0.3, 0.22, 0.17, 1)
+
+[node name="ThresholdEdge2" type="ColorRect" parent="Floor" unique_id=1025868929]
+offset_left = 64.0
+offset_top = 160.0
+offset_right = 96.0
+offset_bottom = 162.0
+mouse_filter = 2
+color = Color(0.42, 0.32, 0.24, 1)
+
+[node name="PlinthShadow" type="ColorRect" parent="Floor" unique_id=1129056037]
+offset_left = 71.0
+offset_top = 120.0
+offset_right = 93.0
+offset_bottom = 126.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.25)
+
+[node name="WallDecor" type="Node2D" parent="." unique_id=1645926790]
+z_index = -1
+
+[node name="Props" type="Node2D" parent="." unique_id=1354438986]
+y_sort_enabled = true
+
+[node name="Plinth" type="StaticBody2D" parent="Props" unique_id=946406862]
+position = Vector2(80, 124)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Plinth" unique_id=1976021073]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_7ffpk")
+
+[node name="Art" type="Sprite2D" parent="Props/Plinth" unique_id=1605708266]
+texture = ExtResource("5_0g15k")
+centered = false
+offset = Vector2(-12, -24)
+
+[node name="Lantern" type="Sprite2D" parent="Props/Plinth" unique_id=1653219934]
+position = Vector2(0, -12)
+texture = ExtResource("6_gofsk")
+centered = false
+offset = Vector2(-5.5, -31)
+
+[node name="Bound" type="Sprite2D" parent="Props/Plinth" unique_id=43009895]
+position = Vector2(0, -34)
+texture = ExtResource("7_3lp6o")
+
+[node name="Overhead" type="Node2D" parent="." unique_id=31465271]
+z_index = 1
+
+[node name="Glows" type="Node2D" parent="." unique_id=2004754090]
+z_index = 2
+
+[node name="BoundGlow" type="Polygon2D" parent="Glows"]
+material = SubResource("CanvasItemMaterial_cmom4")
+position = Vector2(80, 98)
+color = Color(0.55, 0.85, 0.9, 0.2)
+polygon = PackedVector2Array(-34, 0, -24, -24, 0, -34, 24, -24, 34, 0, 24, 24, 0, 34, -24, 24)
+
+[node name="TealGlow" type="Polygon2D" parent="Glows" unique_id=880023537]
+visible = false
+material = SubResource("CanvasItemMaterial_cmom4")
+position = Vector2(112, 70)
+color = Color(0.4, 0.9, 0.8, 0.25)
+polygon = PackedVector2Array(-14, 0, -10, -10, 0, -14, 10, -10, 14, 0, 10, 10, 0, 14, -10, 10)
+
+[node name="Interactables" type="Node2D" parent="." unique_id=1394852634]
+
+[node name="LanternTalk" type="Area2D" parent="Interactables" unique_id=1908142702]
+position = Vector2(80, 120)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("8_ieyve")
+conversation_id = "a1_nook_lantern"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/LanternTalk" unique_id=163640311]
+shape = SubResource("RectangleShape2D_sy5kw")
+
+[node name="Exits" type="Node2D" parent="." unique_id=1708248235]
+
+[node name="SouthExit" type="Area2D" parent="Exits" unique_id=1590421400]
+position = Vector2(80, 168)
+script = ExtResource("9_5wciv")
+target_area = "act1_library_annex"
+target_spawn = "from_nook"
+
+[node name="Shape" type="CollisionShape2D" parent="Exits/SouthExit" unique_id=819122416]
+shape = SubResource("RectangleShape2D_k5mye")
+
+[node name="Spawns" type="Node2D" parent="." unique_id=429589402]
+
+[node name="from_annex" type="Marker2D" parent="Spawns" unique_id=1569589985]
+position = Vector2(80, 152)
+metadata/facing = "up"
+
+[node name="Walls" type="Node2D" parent="." unique_id=1436745485]
+
+[node name="WallWest" type="StaticBody2D" parent="Walls" unique_id=172487103]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walls/WallWest" unique_id=293214439]
+position = Vector2(16, 96)
+shape = SubResource("RectangleShape2D_4asle")
+
+[node name="WallEast" type="StaticBody2D" parent="Walls" unique_id=1457943292]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walls/WallEast" unique_id=73728353]
+position = Vector2(144, 96)
+shape = SubResource("RectangleShape2D_yo8rt")
+
+[node name="WallNorth" type="StaticBody2D" parent="Walls" unique_id=185919815]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walls/WallNorth" unique_id=1387576920]
+position = Vector2(80, 40)
+shape = SubResource("RectangleShape2D_15n0k")
+
+[node name="ShapeFace0" type="CollisionShape2D" parent="Walls/WallNorth" unique_id=144659359]
+position = Vector2(80, 88)
+shape = SubResource("RectangleShape2D_k8l80")
+
+[node name="WallSouth" type="StaticBody2D" parent="Walls" unique_id=329978259]
+collision_mask = 0
+
+[node name="Shape0" type="CollisionShape2D" parent="Walls/WallSouth" unique_id=20926680]
+position = Vector2(48, 176)
+shape = SubResource("RectangleShape2D_mv3mc")
+
+[node name="Shape1" type="CollisionShape2D" parent="Walls/WallSouth" unique_id=911850246]
+position = Vector2(112, 176)
+shape = SubResource("RectangleShape2D_a23pp")
+
+[node name="SouthStop2" type="StaticBody2D" parent="Walls" unique_id=2088612991]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walls/SouthStop2" unique_id=870529190]
+position = Vector2(80, 184)
+shape = SubResource("RectangleShape2D_fgnh1")

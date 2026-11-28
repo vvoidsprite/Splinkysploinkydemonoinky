@@ -1,5 +1,5 @@
 extends SceneTree
-## Gate (compact yard, cells per docs/plans/compact-areas.md) and entrance hall (long hall): scenes load, Edrin leads Maren in, flags are set, exits work.
+## Gate (compact yard, cells per docs/plans/compact-areas.md) and entrance hall (vertical hall): scenes load, Edrin leads Maren in, flags are set, exits work.
 ## Run: <godot> --path . --headless --fixed-fps 60 --script tests/test_prologue_gate_hall.gd
 ## Prints PASS/FAIL per check and "DONE fails=N"; exit code 1 on any failure.
 
@@ -11,6 +11,14 @@ var fails := 0
 func frames(n: int) -> void:
 	for i in n:
 		await physics_frame
+
+
+func wait_until(cond: Callable, max_frames: int) -> bool:
+	var n := 0
+	while not cond.call() and n < max_frames:
+		await frames(1)
+		n += 1
+	return cond.call()
 
 
 func check(label: String, cond: bool, extra := "") -> void:
@@ -85,24 +93,21 @@ func run() -> void:
 		await frames(1)
 		n += 1
 	check("F14 walk finished and player free", not P.frozen, str(n))
-	check("F15 Edrin at the door", NavGrid.cell_of(hall.get_node("Edrin").global_position) == Vector2i(30, 8), str(hall.get_node("Edrin").global_position))
+	check("F15 Edrin beside the stair", NavGrid.cell_of(hall.get_node("Edrin").global_position) == Vector2i(4, 8), str(hall.get_node("Edrin").global_position))
 	check("F16 room exit enabled", hall.get_node("RoomExit").enabled)
-	for s in ["Hooks", "HymnBoard", "FrontDoor"]:
+	for s in ["Hooks", "FrontExit"]:
 		check("F17 hall has " + s, hall.get_node_or_null(s) != null)
-	# Front door: face it and check it is interactable (locked).
-	P.place_at(NavGrid.center_of(Vector2i(4, 13)))
-	P.face("down")
-	await frames(3)
-	check("F18 front door is the target", P._front_target() == hall.get_node("FrontDoor"))
+	# The front entrance is a south opening (no door leaf): an Exit back to the gate sits in the gap.
+	check("F18 front entrance is an opening with an exit to the gate, and no door leaf", hall.get_node_or_null("FrontDoorLeaf") == null
+		and hall.get_node("FrontExit").target_area == "gate" and hall.get_node("FrontExit").enabled)
+	var hspace: PhysicsDirectSpaceState2D = hall.get_world_2d().direct_space_state
+	check("F18b the opening cell (6,28) is open, its neighbours (5,28) and (7,28) are wall",
+		not NavGrid.tile_blocked(hspace, Vector2i(6, 28)) and NavGrid.tile_blocked(hspace, Vector2i(5, 28)) and NavGrid.tile_blocked(hspace, Vector2i(7, 28)))
 	# Hooks reachable
-	P.place_at(NavGrid.center_of(Vector2i(4, 8)))
-	P.face("up")
+	P.place_at(NavGrid.center_of(Vector2i(3, 24)))
+	P.face("left")
 	await frames(3)
 	check("F19 hooks are the target", P._front_target() == hall.get_node("Hooks"), str(P._front_target()))
-	P.place_at(NavGrid.center_of(Vector2i(21, 8)))
-	P.face("up")
-	await frames(3)
-	check("F20 hymn board is the target", P._front_target() == hall.get_node("HymnBoard"), str(P._front_target()))
 	# Gate lookables reachable (re-enter the gate through the cache-free path)
 	M.enter_directly("gate", "start")
 	await frames(5)
@@ -130,5 +135,84 @@ func run() -> void:
 			bad_open.append(y)
 	check("F24 column 14 is walkable from row 21 to the spawn", bad_open.is_empty(), str(bad_open))
 	check("F25 Edrin's gate route ends at the door cell", gate.EDRIN_ROUTE[-1] == Vector2i(14, 21))
+	# --- Stair cutscene: slow climb, blue torches, Edrin follows, area change ---
+	M.enter_directly("entrance_hall", "start")
+	await frames(5)
+	hall = M.current_area
+	G.set_flag("prologue.in_hall")
+	await wait_until(func(): return hall.get_node("RoomExit").enabled and not P.frozen, 1200)
+	var tw: Sprite2D = hall.get_node("Torches/TorchW")
+	var te: Sprite2D = hall.get_node("Torches/TorchE")
+	check("C1 torches start orange, flag unset", not G.get_flag("prologue.torches_blue") and hall.torch_blue_amount() == 0.0
+			and (tw.material as ShaderMaterial).get_shader_parameter("blue") == 0.0)
+	check("C2 hall has the arch over the stair", hall.get_node_or_null("WallDecor/Arch") != null)
+	hall.cutscene_speed = 6.0
+	hall.get_node("RoomExit").enabled = true
+	P.place_at(NavGrid.center_of(Vector2i(6, 7)))
+	P.face("up")
+	var started: bool = await wait_until(func(): return hall.cutscene_running, 30)
+	check("C3 reaching the stair starts the cutscene and takes control", started and P.frozen and P.puppet)
+	hall.start_stair_cutscene()  # a second start must do nothing
+	check("C4 Maren still in the hall (no instant change)", M.current_id == "entrance_hall")
+	var saw_mid := false
+	var saw_dim := false
+	n = 0
+	while P.visible and n < 600:
+		var y: float = P.global_position.y
+		if y < 100.0 and y > 70.0:
+			saw_mid = true
+			saw_dim = saw_dim or P.modulate.a < 1.0
+		await frames(1)
+		n += 1
+	check("C5 Maren climbed past mid-stair and faded into the dark", saw_mid and saw_dim and P.global_position.y < 62.0, str(P.global_position))
+	check("C6 she is out of sight but torches are still orange at that moment", not P.visible and hall.torch_blue_amount() < 0.5)
+	await wait_until(func(): return G.get_flag("prologue.torches_blue"), 120)
+	check("C7 flag prologue.torches_blue set", G.get_flag("prologue.torches_blue"))
+	await wait_until(func(): return hall.torch_blue_amount() >= 1.0, 240)
+	var gw: Polygon2D = hall.get_node("Glows/GlowTorchW")
+	check("C8 flames turn fully blue (shader) and glows turn blue", (tw.material as ShaderMaterial).get_shader_parameter("blue") == 1.0
+			and (te.material as ShaderMaterial).get_shader_parameter("blue") == 1.0 and gw.color.b > gw.color.r)
+	var edrin_h: Node2D = hall.get_node("Edrin")
+	check("C9 Edrin still there when the fire turned", edrin_h.visible and M.current_id == "entrance_hall")
+	var edrin_climbed := false
+	n = 0
+	while edrin_h.visible and n < 900:
+		edrin_climbed = edrin_climbed or edrin_h.global_position.y < 100.0
+		await frames(1)
+		n += 1
+	check("C10 Edrin followed up the stair and out of sight", edrin_climbed and not edrin_h.visible and edrin_h.global_position.y < 62.0)
+	var changed: bool = await wait_until(func(): return M.current_id == "maren_room" and not M.busy, 300)
+	check("C11 then the area changes to Maren's room", changed)
+	check("C12 Maren is visible, unpuppeted and drawn normally again", P.visible and not P.puppet and P.modulate == Color.WHITE)
+	# Revisit: the torches stay blue and Edrin stays gone.
+	M.enter_directly("entrance_hall", "start")
+	await frames(5)
+	check("C13 revisiting the hall: torches blue, Edrin gone", hall.torch_blue_amount() == 1.0 and not edrin_h.visible)
+	P.puppet = false
+	# Skip path on a fresh hall: skip_cutscene() finishes everything at once and never leaves the player stuck.
+	G.reset()
+	G.set_flag("prologue.in_hall")
+	M.register_area("hall_skip", "res://scenes/areas/prologue/entrance_hall.tscn")
+	M.enter_directly("hall_skip", "start")
+	await frames(5)
+	var hall2: Node2D = M.current_area
+	check("C14 fresh hall is orange with Edrin at the stair", hall2.torch_blue_amount() == 0.0 and hall2.get_node("Edrin").visible)
+	P.place_at(NavGrid.center_of(Vector2i(6, 7)))
+	await wait_until(func(): return hall2.cutscene_running, 30)
+	await frames(10)
+	hall2.skip_cutscene()
+	var skipped: bool = await wait_until(func(): return M.current_id == "maren_room" and not M.busy, 300)
+	check("C15 skipping jumps to the end: flag set, torches blue, Edrin hidden, room reached", skipped and G.get_flag("prologue.torches_blue")
+			and hall2.torch_blue_amount() == 1.0 and not hall2.get_node("Edrin").visible)
+	check("C16 player visible, not puppeted, not left frozen by the cutscene", P.visible and not P.puppet and P.modulate == Color.WHITE)
 	print("DONE fails=%d" % fails)
+	await finish()
+
+
+## Frees the main scene and its area cache before quitting, so the process exits cleanly (code 0 or 1).
+func finish() -> void:
+	M._clear_cache()
+	M.queue_free()
+	await physics_frame
+	await physics_frame
 	quit(1 if fails > 0 else 0)

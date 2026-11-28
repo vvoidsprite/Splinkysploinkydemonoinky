@@ -1,0 +1,394 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/areas/act1/crypt1.gd" id="1_orkqa"]
+[ext_resource type="Script" path="res://scripts/world/tile_painter.gd" id="2_7yy72"]
+[ext_resource type="Texture2D" path="res://assets/RPG_Buildings_CASTLE_v1.0/castle_interriors.png" id="3_bo8no"]
+[ext_resource type="Texture2D" path="res://assets/castle_wall_corners.png" id="4_neqnq"]
+[ext_resource type="Texture2D" path="res://assets/act1/lower/crypt1_carving.png" id="5_ji7ej"]
+[ext_resource type="Texture2D" path="res://assets/furniture_derived/fp_tombstone.png" id="6_pl7ip"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="7_ry77k"]
+[ext_resource type="Texture2D" path="res://assets/furniture_derived/shr_plinth.png" id="8_y1oml"]
+[ext_resource type="Texture2D" path="res://assets/furniture_derived/candlestick.png" id="9_civhc"]
+[ext_resource type="Script" path="res://scripts/interaction/item_spot.gd" id="10_busru"]
+[ext_resource type="Script" path="res://scripts/world/exit.gd" id="11_pwrl2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ginkh"]
+size = Vector2(32, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w0gb1"]
+size = Vector2(34, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qhcug"]
+size = Vector2(32, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xw3xg"]
+size = Vector2(34, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ws8i"]
+size = Vector2(32, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8eoak"]
+size = Vector2(34, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_41t24"]
+size = Vector2(32, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lj0xk"]
+size = Vector2(34, 18)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_h0uj3"]
+blend_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pq0mu"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ankl"]
+size = Vector2(32, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1o3uv"]
+size = Vector2(224, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0re03"]
+size = Vector2(224, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5eyhx"]
+size = Vector2(32, 224)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iscja"]
+size = Vector2(32, 224)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gmcc7"]
+size = Vector2(96, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eep2w"]
+size = Vector2(96, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ek8rn"]
+size = Vector2(32, 16)
+
+[node name="Crypt1" type="Node2D" unique_id=1112487487]
+y_sort_enabled = true
+script = ExtResource("1_orkqa")
+metadata/area_size = Vector2i(224, 224)
+metadata/area_label = "Old Faith crypt"
+metadata/border = "black"
+
+[node name="Chill" type="CanvasModulate" parent="." unique_id=391006169]
+color = Color(0.42, 0.48, 0.56, 1)
+
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=1658998113]
+z_index = -1
+script = ExtResource("2_7yy72")
+atlas = ExtResource("3_bo8no")
+legend = {
+".": Rect2i(15, 14, 2, 2),
+"B": Rect2i(2, 8, 1, 1),
+"L": Rect2i(4, 2, 1, 1),
+"R": Rect2i(0, 2, 1, 1),
+"^": Rect2i(2, 4, 1, 1),
+"_": Rect2i(2, 0, 1, 1),
+"b": Rect2i(2, 6, 1, 1),
+"g": Rect2i(14, 38, 2, 2),
+"i": Rect2i(17, 38, 2, 2),
+"m": Rect2i(14, 35, 2, 2),
+"n": Rect2i(16, 35, 2, 2),
+"q": Rect2i(18, 35, 2, 2)
+}
+rows = PackedStringArray(" ^^^^^ ", "LbbbbbR", "LBBBBBR", "LqqqqqR", "LqqqqqR", "LqqqqqR", " __ __ ")
+
+[node name="CornerTL" type="Sprite2D" parent="Tiles" unique_id=1969981626]
+texture = ExtResource("4_neqnq")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="CornerTR" type="Sprite2D" parent="Tiles" unique_id=1457576156]
+position = Vector2(192, 0)
+texture = ExtResource("4_neqnq")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 32)
+
+[node name="CornerBL" type="Sprite2D" parent="Tiles" unique_id=1299465416]
+position = Vector2(0, 192)
+texture = ExtResource("4_neqnq")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="CornerBR" type="Sprite2D" parent="Tiles" unique_id=1179514415]
+position = Vector2(192, 192)
+texture = ExtResource("4_neqnq")
+centered = false
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+
+[node name="Floor" type="Node2D" parent="." unique_id=579292618]
+z_index = -1
+
+[node name="ThresholdStone" type="ColorRect" parent="Floor" unique_id=1028152922]
+offset_left = 96.0
+offset_top = 192.0
+offset_right = 128.0
+offset_bottom = 208.0
+mouse_filter = 2
+color = Color(0.3, 0.22, 0.17, 1)
+
+[node name="ThresholdEdge" type="ColorRect" parent="Floor" unique_id=689415912]
+offset_left = 96.0
+offset_top = 192.0
+offset_right = 128.0
+offset_bottom = 194.0
+mouse_filter = 2
+color = Color(0.42, 0.32, 0.24, 1)
+
+[node name="TombWShadow" type="ColorRect" parent="Floor" unique_id=1237835442]
+offset_left = 39.0
+offset_top = 125.0
+offset_right = 61.0
+offset_bottom = 131.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.25)
+
+[node name="TombEShadow" type="ColorRect" parent="Floor" unique_id=957287937]
+offset_left = 167.0
+offset_top = 125.0
+offset_right = 189.0
+offset_bottom = 131.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.25)
+
+[node name="PlinthWShadow" type="ColorRect" parent="Floor" unique_id=31954003]
+offset_left = 39.0
+offset_top = 181.0
+offset_right = 61.0
+offset_bottom = 187.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.25)
+
+[node name="PlinthEShadow" type="ColorRect" parent="Floor" unique_id=1216625758]
+offset_left = 167.0
+offset_top = 181.0
+offset_right = 189.0
+offset_bottom = 187.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.25)
+
+[node name="WallDecor" type="Node2D" parent="." unique_id=733446619]
+z_index = -1
+
+[node name="Carving" type="Sprite2D" parent="WallDecor" unique_id=1290943544]
+position = Vector2(80, 56)
+texture = ExtResource("5_ji7ej")
+centered = false
+
+[node name="Props" type="Node2D" parent="." unique_id=2087374431]
+y_sort_enabled = true
+
+[node name="TombW" type="StaticBody2D" parent="Props" unique_id=1269318685]
+position = Vector2(48, 128)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Props/TombW" unique_id=231716735]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_ginkh")
+
+[node name="Art" type="Sprite2D" parent="Props/TombW" unique_id=1712768061]
+texture = ExtResource("6_pl7ip")
+centered = false
+offset = Vector2(-12, -24)
+
+[node name="Talk" type="Area2D" parent="Props/TombW" unique_id=2107843824]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("7_ry77k")
+conversation_id = "a1_crypt_tomb"
+
+[node name="Shape" type="CollisionShape2D" parent="Props/TombW/Talk" unique_id=2112867548]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_w0gb1")
+
+[node name="TombE" type="StaticBody2D" parent="Props" unique_id=1847084969]
+position = Vector2(176, 128)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Props/TombE" unique_id=610486578]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_qhcug")
+
+[node name="Art" type="Sprite2D" parent="Props/TombE" unique_id=1907934724]
+texture = ExtResource("6_pl7ip")
+centered = false
+offset = Vector2(-12, -24)
+
+[node name="Talk" type="Area2D" parent="Props/TombE" unique_id=1248134505]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("7_ry77k")
+conversation_id = "a1_crypt_tomb"
+
+[node name="Shape" type="CollisionShape2D" parent="Props/TombE/Talk" unique_id=2012402791]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_xw3xg")
+
+[node name="PlinthW" type="StaticBody2D" parent="Props" unique_id=1069533468]
+position = Vector2(48, 184)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Props/PlinthW" unique_id=1964984545]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_7ws8i")
+
+[node name="Art" type="Sprite2D" parent="Props/PlinthW" unique_id=1236262175]
+texture = ExtResource("8_y1oml")
+centered = false
+offset = Vector2(-12, -24)
+
+[node name="Talk" type="Area2D" parent="Props/PlinthW" unique_id=1435772416]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("7_ry77k")
+conversation_id = "a1_crypt_candle"
+
+[node name="Shape" type="CollisionShape2D" parent="Props/PlinthW/Talk" unique_id=1269324317]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_8eoak")
+
+[node name="Candle" type="Sprite2D" parent="Props/PlinthW" unique_id=1209607438]
+texture = ExtResource("9_civhc")
+centered = false
+offset = Vector2(-4, -27)
+
+[node name="PlinthE" type="StaticBody2D" parent="Props" unique_id=1896605181]
+position = Vector2(176, 184)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Props/PlinthE" unique_id=417731235]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_41t24")
+
+[node name="Art" type="Sprite2D" parent="Props/PlinthE" unique_id=2055267807]
+texture = ExtResource("8_y1oml")
+centered = false
+offset = Vector2(-12, -24)
+
+[node name="Talk" type="Area2D" parent="Props/PlinthE" unique_id=997148976]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("7_ry77k")
+conversation_id = "a1_crypt_candle"
+
+[node name="Shape" type="CollisionShape2D" parent="Props/PlinthE/Talk" unique_id=1275370443]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_lj0xk")
+
+[node name="Candle" type="Sprite2D" parent="Props/PlinthE" unique_id=848737368]
+texture = ExtResource("9_civhc")
+centered = false
+offset = Vector2(-4, -27)
+
+[node name="Overhead" type="Node2D" parent="." unique_id=982210748]
+z_index = 1
+
+[node name="Glows" type="Node2D" parent="." unique_id=1114810024]
+z_index = 2
+
+[node name="GlowCarving" type="Polygon2D" parent="Glows" unique_id=705958084]
+material = SubResource("CanvasItemMaterial_h0uj3")
+position = Vector2(112, 74)
+color = Color(0.35, 0.8, 0.75, 0.1)
+polygon = PackedVector2Array(-26, 0, -17.68, -17.68, 0, -26, 17.68, -17.68, 26, 0, 17.68, 17.68, 0, 26, -17.68, 17.68)
+
+[node name="GlowCandleW" type="Polygon2D" parent="Glows" unique_id=1428755207]
+material = SubResource("CanvasItemMaterial_h0uj3")
+position = Vector2(48, 152)
+color = Color(1, 0.7, 0.35, 0.12)
+polygon = PackedVector2Array(-18, 0, -12.24, -12.24, 0, -18, 12.24, -12.24, 18, 0, 12.24, 12.24, 0, 18, -12.24, 12.24)
+
+[node name="GlowCandleE" type="Polygon2D" parent="Glows" unique_id=323829866]
+material = SubResource("CanvasItemMaterial_h0uj3")
+position = Vector2(176, 152)
+color = Color(1, 0.7, 0.35, 0.12)
+polygon = PackedVector2Array(-18, 0, -12.24, -12.24, 0, -18, 12.24, -12.24, 18, 0, 12.24, 12.24, 0, 18, -12.24, 12.24)
+
+[node name="Interactables" type="Node2D" parent="." unique_id=375936615]
+
+[node name="Carving" type="Area2D" parent="Interactables" unique_id=1324272899]
+position = Vector2(112, 88)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("10_busru")
+accepts = PackedStringArray("charcoal")
+success_conversation_id = "a1_crypt_rubbing"
+done_flag = "act1.crypt1_copied"
+conversation_id = "a1_crypt_carving"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/Carving" unique_id=1077386201]
+shape = SubResource("RectangleShape2D_pq0mu")
+
+[node name="Exits" type="Node2D" parent="." unique_id=1525300381]
+
+[node name="Exit" type="Area2D" parent="Exits" unique_id=1957897885]
+position = Vector2(112, 200)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("11_pwrl2")
+target_area = "act1_shrine"
+target_spawn = "from_crypt"
+
+[node name="Shape" type="CollisionShape2D" parent="Exits/Exit" unique_id=564117559]
+shape = SubResource("RectangleShape2D_8ankl")
+
+[node name="Spawns" type="Node2D" parent="." unique_id=602200845]
+
+[node name="from_shrine" type="Marker2D" parent="Spawns" unique_id=929170860]
+position = Vector2(112, 184)
+metadata/facing = "up"
+
+[node name="Walls" type="Node2D" parent="." unique_id=515070424]
+
+[node name="WallNorth" type="StaticBody2D" parent="Walls" unique_id=27157710]
+position = Vector2(112, 40)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walls/WallNorth" unique_id=1654860854]
+shape = SubResource("RectangleShape2D_1o3uv")
+
+[node name="Seg0" type="CollisionShape2D" parent="Walls/WallNorth" unique_id=414907919]
+position = Vector2(0, 48)
+shape = SubResource("RectangleShape2D_0re03")
+
+[node name="WallWest" type="StaticBody2D" parent="Walls" unique_id=394377803]
+position = Vector2(16, 112)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walls/WallWest" unique_id=1619820295]
+shape = SubResource("RectangleShape2D_5eyhx")
+
+[node name="WallEast" type="StaticBody2D" parent="Walls" unique_id=648789735]
+position = Vector2(208, 112)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walls/WallEast" unique_id=1575897582]
+shape = SubResource("RectangleShape2D_iscja")
+
+[node name="WallSouthW" type="StaticBody2D" parent="Walls" unique_id=911523527]
+position = Vector2(48, 208)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walls/WallSouthW" unique_id=784998231]
+shape = SubResource("RectangleShape2D_gmcc7")
+
+[node name="WallSouthE" type="StaticBody2D" parent="Walls" unique_id=195535747]
+position = Vector2(176, 208)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walls/WallSouthE" unique_id=543372678]
+shape = SubResource("RectangleShape2D_eep2w")
+
+[node name="SouthStop" type="StaticBody2D" parent="Walls" unique_id=1452218860]
+position = Vector2(112, 216)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walls/SouthStop" unique_id=1928709664]
+shape = SubResource("RectangleShape2D_ek8rn")

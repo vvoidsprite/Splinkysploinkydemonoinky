@@ -1,0 +1,132 @@
+{
+  "conversations": {
+    "a1_lh_grounds_door": [{"speaker": "", "text": "The door to the grounds. Barred from the outside. Not yet."}],
+    "a1_lh_statue": [
+      {"speaker": "", "text": "A stone warden with a lantern for a face. Its hand is raised, as if to say wait."},
+      {"speaker": "Maren", "text": "I'm waiting. I'm just not very good at it."}
+    ],
+    "a1_lh_bench": [{"speaker": "", "text": "A long bench worn smooth by people who came down here to be told off quietly."}],
+    "a1_lh_vestry_door": [{"speaker": "", "text": "The vestry door stands open now. Beyond it, a chain lies slack on the floor."}],
+
+    "a1_chapel_altar": [
+      {"speaker": "", "text": "The Order's altar. A gold sun on white cloth, and two candelabra burning for no one."},
+      {"speaker": "", "text": "The cloth has been ironed. Somebody loves this thing, or fears it."}
+    ],
+    "a1_chapel_organ": [{"speaker": "", "text": "Its pipes are bright and its keys are yellow. One note is missing, and everybody has agreed not to hear it."}],
+    "a1_chapel_window": [{"speaker": "", "text": "Saints in coloured glass. Their faces were all made from the same face."}],
+    "a1_chapel_grille": [
+      {"speaker": "", "text": "A small iron grille, low in the wall. It looks onto stone, and a draught that smells of old candles."},
+      {"speaker": "", "text": "Someone has polished the bars, but only on the outer side."}
+    ],
+
+    "a1_edrin_chapel_first": [
+      {"speaker": "Edrin", "text": "Sister? I-- The door was locked. I locked it, so you could rest. It isn't safe here at night."},
+      {"speaker": "Maren", "text": "Another way opened."},
+      {"speaker": "Edrin", "text": "...Then the Light wanted you up. I'll stay close. Call if you need hands."}
+    ],
+    "a1_edrin_shrine_hint": [
+      {"speaker": "Edrin", "text": "The old shrine? It's behind the vestry wall. The Order nailed it shut before I was born. Please leave it be."}
+    ],
+    "a1_edrin_choose": [
+      {"speaker": "Edrin", "text": "What do you need, Sister?", "choices": [
+        {"text": "Move the stone table", "value": "move"},
+        {"text": "What am I looking for?", "value": "hint"},
+        {"text": "Put everything back", "value": "reset"},
+        {"text": "Never mind", "value": "never"}
+      ]}
+    ],
+    "a1_edrin_dir": [
+      {"speaker": "Edrin", "text": "Which way?", "choices": [
+        {"text": "Left", "value": "left"},
+        {"text": "Right", "value": "right"},
+        {"text": "Toward the altar", "value": "toward"},
+        {"text": "Away from the altar", "value": "away"}
+      ]}
+    ],
+    "a1_edrin_push_ok": [{"speaker": "", "text": "Edrin sets his shoulder to the stone table. It grinds one step."}],
+    "a1_edrin_push_blocked": [{"speaker": "Edrin", "text": "It won't go that way, Sister. Something's in the way."}],
+    "a1_edrin_reset": [{"speaker": "", "text": "Edrin puts everything back where the Order wants it. He looks relieved."}],
+    "a1_chapel_after": [{"speaker": "Edrin", "text": "The chapel looks... wrong now. I'll set it right in the morning. Don't tell the Prior."}],
+    "a1_chapel_solved_far": [{"speaker": "", "text": "Far off, through the wall, stone grinds on stone. Edrin stops praying."}],
+
+    "a1_vestry_nailed": [{"speaker": "", "text": "A low door, nailed shut. The nails are newer than the door. A chain runs through its ring."}],
+    "a1_vestry_cabinet_warn": [
+      {"speaker": "", "text": "A reliquary, chained. The chain runs on, through the ring of the nailed door beside it."},
+      {"speaker": "", "text": "The chain is warm. Something inside shifts its weight."}
+    ],
+    "a1_vestry_cabinet_open": [{"speaker": "", "text": "She lifts the chain off its hook."}],
+    "a1_vestry_escaped": [{"speaker": "", "text": "Behind her the opening grinds half shut. Whatever it was does not follow. Not here."}],
+    "a1_vestry_wardrobe": [{"speaker": "", "text": "Vestments, folded by someone who counted the folds. Nothing here is hers to wear."}],
+    "a1_vestry_wardrobe_broken": [{"speaker": "", "text": "The reliquary hangs open, its chain in pieces. It is only wood now. Mostly."}],
+    "a1_vestry_charcoal": [{"speaker": "", "text": "A stick of charcoal, for marking the candle tallies. She takes it."}],
+    "a1_chase_caught": [{"speaker": "", "text": "Maren was caught."}],
+    "a1_chase_retry": [{"speaker": "", "text": "Press E to try again"}],
+
+    "a1_shrine_grille": [
+      {"speaker": "", "text": "A small iron grille, low in the wall. Through it: candlelight, and the chapel."},
+      {"speaker": "Edrin", "text": "Sister? Is that you? Where are you?"}
+    ],
+    "a1_shrine_grille_again": [{"speaker": "", "text": "Through the grille, Edrin's voice, close and a little muffled: \"Still here, Sister.\""}],
+    "a1_shrine_altar": [{"speaker": "", "text": "A plain stone plinth under a skin of dust. There are marks on the floor around it, three of them, waiting."}],
+    "a1_shrine_altar_solved": [{"speaker": "", "text": "Green stone, carved by no Order hand. It is warm, like a held breath."}],
+    "a1_shrine_ankh": [{"speaker": "", "text": "A tall loop-headed sign, cut from black stone. The Order's books call it an unfinished sun."}],
+    "a1_shrine_stone": [{"speaker": "", "text": "A piece of the ceiling, fallen long ago. Nobody has moved it. Nobody could."}],
+    "a1_shrine_pillar": [{"speaker": "", "text": "The pillar is carved with small hands, all open."}],
+    "a1_shrine_solved": [
+      {"speaker": "", "text": "The last piece settles on its mark. The dust lifts off the altar all at once, as if blown."},
+      {"speaker": "", "text": "Under it is green stone, carved by no Order hand."},
+      {"speaker": "", "text": "Beside the altar, the wall opens on a stair going down."}
+    ],
+    "a1_shrine_enter": [
+      {"speaker": "", "text": "The old shrine: the chapel again, turned round like a reflection. Left and right are swapped."},
+      {"speaker": "", "text": "Three teal rings glow on the floor. The shapes standing about look made to sit on them."},
+      {"speaker": "Maren", "text": "Face one and press E: I'll push it the way I'm looking. The little grille is how I reach Edrin."}
+    ],
+    "a1_chapel_pieces_look": [
+      {"speaker": "", "text": "Three teal rings shine on the floor. A candle post, a banner and a low stone table stand nearby."},
+      {"speaker": "Maren", "text": "These look like they belong on the rings. Perhaps Edrin knows why."}
+    ],
+    "a1_edrin_puzzle_intro": [
+      {"speaker": "Edrin", "text": "You found the old shrine? It copies this room, but backwards: left is right in there."},
+      {"speaker": "Edrin", "text": "What you push here moves there too. Both rooms need space. The big table is too heavy: ask me."}
+    ],
+    "a1_edrin_hint": [
+      {"speaker": "Edrin", "text": "Three rings, three pieces. Candle and banner you can push yourself, from behind, one step at a time."},
+      {"speaker": "Edrin", "text": "The table goes last, and I will move it for you. If you get stuck, I can put everything back."}
+    ],
+    "a1_mirror_twin_how": [{"speaker": "Maren", "text": "It moved the other way in the shrine, like a reflection. Both rooms must have space."}],
+    "a1_mirror_nostand": [{"speaker": "", "text": "There is no room to stand behind it and push from there."}],
+    "a1_mirror_piece": [{"speaker": "", "text": "Another piece is in the way."}],
+    "a1_mirror_heavy": [{"speaker": "", "text": "Too heavy. It would take two strong arms. Edrin's, perhaps."}],
+    "a1_mirror_too_heavy_alone": [{"speaker": "", "text": "It is too heavy to move alone."}],
+    "a1_mirror_blocked": [{"speaker": "", "text": "It will not go that way. A wall, a pew or the fallen stone is in the way in one of the two rooms."}],
+    "a1_mirror_twin_first": [{"speaker": "", "text": "Through the grille, something in the other room scrapes across the floor at the same moment."}],
+    "a1_mirror_done": [{"speaker": "", "text": "It has found its place. It would be rude to move it now."}],
+
+    "a1_crypt_carving": [
+      {"speaker": "", "text": "Marks cut deep into the stone, worn soft. Too faint to read by one candle."},
+      {"speaker": "", "text": "A rubbing would bring them up."}
+    ],
+    "a1_crypt_rubbing": [
+      {"speaker": "", "text": "She lays a page over the stone and rubs the charcoal across it."},
+      {"speaker": "", "text": "The marks come up black and clear. She copies them into her journal, slowly."}
+    ],
+    "a1_crypt_maren_reads": [
+      {"speaker": "Maren", "text": "Obey. That's how the Order reads it."},
+      {"speaker": "Maren", "text": "...No. It doesn't say obey."}
+    ],
+    "a1_crypt_check": [{"speaker": "Maren", "text": "I should check I copied it right."}],
+    "a1_crypt_after": [
+      {"speaker": "", "text": "The book has shut itself. The cover is cold."},
+      {"speaker": "Maren", "text": "..."}
+    ],
+    "a1_crypt_tomb": [{"speaker": "", "text": "A stone with no name on it. Only a small carved hand, palm up."}],
+    "a1_crypt_candle": [{"speaker": "", "text": "A candle that has burned for a very long time without getting any shorter."}],
+
+    "a1_card_tbc": [{"speaker": "", "text": "To be continued"}],
+    "a1_gate_cat": [
+      {"speaker": "", "text": "A cat sits in the long grass outside the gate, washing one paw and ignoring the manor entirely."},
+      {"speaker": "Maren", "text": "You've got the right idea."}
+    ]
+  }
+}
